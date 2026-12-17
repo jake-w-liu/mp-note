@@ -65,13 +65,17 @@ With \(x=kr\) and \(y(x)=R(r)\) (as in Chapter~3) this is Bessel's equation of i
   \item recurrences linking neighbouring orders and derivatives;
   \item a real integral representation;
   \item the behaviour for small and for large \(x\);
-  \item the second solution \(Y_m\), the Hankel functions \(H^{(1)},H^{(2)}\) (traveling waves), and the
+  \item the second solution \(Y_m\), the Hankel functions \(H^{(1)},H^{(2)}\) (travelling waves), and the
         Fourier--Bessel series on the disk;
   \item half-integer orders, where everything reduces to elementary functions: the spherical Bessel
         and Hankel functions.
 \end{itemize}
 Throughout, \(m,n\) are integers unless stated otherwise; in small- and large-\(x\) limits the order is held
 fixed.
+
+\textbf{Time convention.} A wave of angular frequency \(\omega>0\) is written as (space part)\(\,\times\,e^{+i\omega t}\),
+the convention of electrical engineering (where it is written \(e^{j\omega t}\)); the physical field is the real part.
+With this choice \(H^{(2)}\) is the outgoing wave and \(H^{(1)}\) the incoming one (Hankel slide).
 \end{frame}
 
 % ======================================================================
@@ -508,10 +512,9 @@ true first zero of \(J_0\) is \(2.405\). Even this early the formula is off by o
 \textbf{Why a second solution?} On a full disk $J_m$ suffices. But when the origin is
 not in the region (an annulus, a coaxial cable, the outside of a cylinder in
 scattering), the radial solution needs a second, independent function, and the
-combinations $J\pm iY$ of the next section are the outgoing and incoming waves.
-Chapter~3, \S3.3 built one by reduction of order,
-$\widetilde Y_m=J_m\int_{x_*}^{x}ds/[sJ_m^2(s)]$, singular at $x=0$, but its scale and its
-added multiple of $J_m$ were arbitrary. We now fix one standard choice for every real order.
+combinations $J\pm iY$ of the next section are the incoming and outgoing waves.
+Chapter~3, \S3.3 built $Y_m$ for integer order by reduction of order, up to one open constant $C$.
+Here is one standard definition for every real order; it also fixes $C$.
 
 For $x>0$, dividing Bessel's equation \eqref{eq:bessel-ode-opening} by $x^2$ gives
 \begin{equation}
@@ -562,7 +565,7 @@ using \(\frac{d}{dx}(x/2)^{\pm\nu}=\pm\frac\nu x(x/2)^{\pm\nu}\),
  W[J_\nu,Y_\nu]=\frac{\cos(\pi\nu)\,W[J_\nu,J_\nu]-W[J_\nu,J_{-\nu}]}{\sin(\pi\nu)}
  =\frac{0+\frac{2\sin(\pi\nu)}{\pi x}}{\sin(\pi\nu)}=\frac{2}{\pi x}\ne0,
 \]
-so \(J_\nu\) and \(Y_\nu\) are independent. (This is the normalization \(2/(\pi x)\) already met in Chapter~3.)
+so \(J_\nu\) and \(Y_\nu\) are independent. (This is the Wronskian \(2/(\pi x)\) that Chapter~3 found for its \(Y_m\).)
 \end{frame}
 
 \begin{frame}[allowframebreaks=1.00]{Integer order: define the second solution by a limit}
@@ -585,13 +588,12 @@ The Wronskian passes to the limit:
 \end{equation}
 So $Y_m$ is independent of $J_m$, even though $J_{-m}$ is not.
 
-\textbf{Link to Chapter~3.} There, $W[J_m,\widetilde Y_m]=1/x$; matching this with
-\eqref{eq:JY-wronskian} gave
-\begin{equation}
- Y_m=\frac2\pi\,\widetilde Y_m+C\,J_m .
- \label{eq:Y-from-Ytilde}
-\end{equation}
-The Wronskian fixed the factor $2/\pi$; the limit \eqref{eq:Y-integer-limit} also fixes the constant $C$.
+\textbf{This is the $Y_m$ of Chapter~3.} The function built there by reduction of order,
+$\frac2\pi J_m\int_{x_*}^{x}ds/[sJ_m^2(s)]+CJ_m$, has the same Wronskian $2/(\pi x)$ with $J_m$ for every
+value of $C$. If two solutions $y_2$ and $\hat y_2$ have the same Wronskian with $J_m$, then
+$W[J_m,y_2-\hat y_2]=0$, so $y_2-\hat y_2$ is a constant multiple of $J_m$. Hence the limit
+\eqref{eq:Y-integer-limit} is Chapter~3's function for one particular value of $C$: the limit definition
+fixes the one constant that Chapter~3 left open.
 \end{frame}
 
 \begin{frame}{Bessel functions of the second kind}
@@ -607,9 +609,9 @@ $x$, $J_m$ and $Y_m$ have the same $x^{-1/2}$ envelope and phases shifted by $\p
 \begin{frame}[allowframebreaks=1.00]{Small-$x$ behavior of $Y_m$}
 \footnotesize
 \textbf{Why we need it.} Chapter~3 showed that $Y_m$ blows up at the origin, which is why
-disk modes exclude it. Here we find the exact leading constants that Chapter~3 left open,
-and the noninteger formula \eqref{eq:Ysmall-general} that the spherical Bessel functions at the
-end of the chapter need.
+disk modes exclude it. Here we find the same behaviour from the new definition, for every order:
+the noninteger formula \eqref{eq:Ysmall-general} is needed by the spherical Bessel functions at the
+end of the chapter, and for $m=0$ we fix the constant that Chapter~3 left open.
 
 First let $\nu>0$ be fixed and noninteger. From the $k=0$ term of \eqref{eq:series-gamma}
 (used once with order $\nu$ and once with order $-\nu$),
@@ -638,18 +640,16 @@ Consequently,
 \end{equation}
 for fixed positive noninteger $\nu$.
 
-For integer $m\ge1$, Chapter~3 found $\widetilde Y_m(x)\sim-2^{m-1}(m-1)!\,x^{-m}$ as $x\to0^+$. In
-\eqref{eq:Y-from-Ytilde} the term $CJ_m=O(x^m)$ is negligible, so
+For integer $m\ge1$, Chapter~3 found $Y_m(x)\approx-\frac{(m-1)!}{\pi}\bigl(\frac2x\bigr)^m$ directly from the
+reduction-of-order integral (the added $CJ_m=O(x^m)$ is negligible there). Since $(m-1)!=\Gamma(m)$,
 \begin{equation}
- Y_m(x)=\frac2\pi\Bigl[-2^{m-1}(m-1)!\,x^{-m}\Bigr][1+o(1)]
- =-\frac{\Gamma(m)}{\pi}\left(\frac2x\right)^m[1+o(1)],
+ Y_m(x)=-\frac{\Gamma(m)}{\pi}\left(\frac2x\right)^m[1+o(1)],\qquad x\to0^+,
  \label{eq:Ysmall}
 \end{equation}
 the same as letting $\nu\to m$ in \eqref{eq:Ysmall-general}.
 
-For $m=0$, Chapter~3 found $\widetilde Y_0=\log x+\text{const}+\cdots$ (the integrand is
-$1/[sJ_0^2(s)]=1/s+O(s)$), so $Y_0=\frac2\pi\log x+\text{const}$. The limit
-definition fixes the constant:
+For $m=0$, Chapter~3 found $Y_0=\frac2\pi\log x+\text{const}+\cdots$ (the integrand is
+$1/[sJ_0^2(s)]=1/s+O(s)$). The limit definition fixes the constant:
 \begin{equation}
  Y_0(x)=\frac2\pi\left[\log\left(\frac x2\right)+\gamma\right]
        +O(x^2|\log x|),\qquad x\to0^+,
@@ -692,10 +692,10 @@ The same sine law holds at integer order (the limit $\nu\to m$). Thus $J_m$ and 
 behave like $\cos$ and $\sin$ of the same phase, with the same envelope; the next section
 combines them into travelling waves.
 
-\textbf{Why the normalization \(W[J_m,Y_m]=2/(\pi x)\) of Chapter~3 is natural.} Write \(J_m\approx A\cos\chi\),
+\textbf{Why the factor \(2/\pi\) in \(W[J_m,Y_m]=2/(\pi x)\) is natural.} Write \(J_m\approx A\cos\chi\),
 \(Y_m\approx A\sin\chi\) with \(A=\sqrt{2/(\pi x)}\) and \(\chi'=1\). Ignoring the slow change of \(A\),
 \(W=J_mY_m'-J_m'Y_m\approx A\cos\chi\cdot A\cos\chi-(-A\sin\chi)\cdot A\sin\chi=A^2=\frac{2}{\pi x}\): the
-normalization is exactly the one that makes \(Y_m\) a quarter-period shift of \(J_m\).
+factor \(2/\pi\) that Chapter~3 put into \(Y_m\) is exactly the one that makes \(Y_m\) a quarter-period shift of \(J_m\).
 \end{frame}
 
 % ======================================================================
@@ -720,16 +720,25 @@ With $\chi_m(x)=x-\frac{m\pi}{2}-\frac{\pi}{4}$, the two large-$x$ laws give
     \bigl(\cos\chi_m\pm i\sin\chi_m\bigr)+O(x^{-3/2})
   =\sqrt{\frac{2}{\pi x}}\,e^{\pm i\chi_m(x)}+O(x^{-3/2}).
 \]
-With $k>0$, $\omega>0$, and time dependence $e^{-i\omega t}$,
+\par\framebreak\par
+\textbf{Which one is outgoing?} That depends on the time factor. We use $e^{+i\omega t}$ with
+$k>0$, $\omega>0$. Put $x=kr$ and multiply the far-field form of $H_m^{(2)}$ by $e^{+i\omega t}$:
 \[
- H_m^{(1)}(kr)e^{-i\omega t}
- \sim \sqrt{\frac{2}{\pi kr}}\,
- e^{i(kr-\omega t-m\pi/2-\pi/4)},\qquad r\to\infty
+ H_m^{(2)}(kr)\,e^{+i\omega t}
+ \sim \sqrt{\frac{2}{\pi kr}}\;e^{-i(kr-m\pi/2-\pi/4)}\,e^{+i\omega t}
+ =\sqrt{\frac{2}{\pi kr}}\;
+ e^{i(\omega t-kr+m\pi/2+\pi/4)},\qquad r\to\infty
 \]
-for fixed $m$. On a constant-phase surface $kr-\omega t=\text{const}$; differentiating in $t$ gives
-$dr/dt=\omega/k>0$, so the surfaces move toward larger $r$: the wave is outgoing.
-For $H_m^{(2)}(kr)e^{-i\omega t}$ the phase is $-(kr+\omega t)$ up to a constant, so
-$dr/dt=-\omega/k<0$: incoming. The Hankel functions are exact solutions for $r>0$ (only
+for fixed $m$. Follow a crest, that is, a point where the phase keeps one fixed value:
+$\omega t-kr=\text{const}$. Differentiating in $t$ gives $\omega-k\,dr/dt=0$, so
+$dr/dt=\omega/k>0$. The crests move toward larger $r$: the wave is \emph{outgoing}.
+
+For $H_m^{(1)}(kr)e^{+i\omega t}$ the phase is $\omega t+kr$ up to a constant, so
+$\omega+k\,dr/dt=0$ and $dr/dt=-\omega/k<0$: \emph{incoming}. In short,
+\[
+ e^{+i\omega t}:\qquad H_m^{(2)}\ \text{outgoing},\qquad H_m^{(1)}\ \text{incoming}.
+\]
+The Hankel functions are exact solutions for $r>0$ (only
 the exponential forms are far-field approximations), and both are singular at the origin.
 \end{frame}
 
@@ -755,38 +764,39 @@ in ratios $1:2.30:3.60$. A string's are $1:2:3$; a drum's overtones are not harm
 We want to expand a drum shape in these modes, so we need their orthogonality and norms.
 We will show that for the positive zeros $\alpha_{m,j}$ of $J_m$,
 \[
- \int_0^1xJ_m(\alpha_{m,j}x)J_m(\alpha_{m,k}x)\,dx=\frac12J_{m+1}^2(\alpha_{m,j})\,\delta_{jk};
+ \int_0^1J_m(\alpha_{m,j}r)J_m(\alpha_{m,k}r)\,r\,dr=\frac12J_{m+1}^2(\alpha_{m,j})\,\delta_{jk};
 \]
 this slide does the case $j\ne k$, the next one the case $j=k$.
-Chapter~4's drum example put $y=J_m(\alpha x)$, $0\le x\le1$, in Sturm--Liouville form (there the
-radius was called $s$; here we call it $x$):
+Here $r$ is the radius on the unit disk, $0\le r\le1$, and a prime means $d/dr$. Chapter~4's drum example
+put $y(r)=J_m(\alpha r)$ in Sturm--Liouville form:
 \begin{equation}
- (xy')'-\frac{m^2}{x}y=-\alpha^2x\,y,
+ (ry')'-\frac{m^2}{r}y=-\alpha^2r\,y,
  \label{eq:sl}
 \end{equation}
-so $p=w=x$, $q=-m^2/x$, $\lambda=\alpha^2$. The weight has a picture: $x\,dx\,d\theta$ is the
-area element of the disk, so orthogonality with weight $x$ is ordinary orthogonality over the
-drum's area. Chapter~4 also showed that the boundary term $x(uv'-u'v)$ vanishes at $x=0$ for
+so $p=w=r$, $q=-m^2/r$, $\lambda=\alpha^2$. The weight has a picture: $r\,dr\,d\theta$ is the
+area element of the disk, so orthogonality with weight $r$ is ordinary orthogonality over the
+drum's area. Chapter~4 also showed that the boundary term $r(uv'-u'v)$ vanishes at $r=0$ for
 regular modes (for a singular $Y_m$ it would not) and at the rim, where
 the modes vanish. We redo the cross integral only because its limit $b\to a$ gives the norm.
 
-For $a,b>0$ let $y_a(x)=J_m(ax)$ and $y_b(x)=J_m(bx)$; each solves \eqref{eq:sl} with
-$\alpha=a$ or $b$. Chapter~4's integrated Green identity with $p=w=x$, $\lambda=a^2,b^2$ (all
-real), and the vanishing term at $x=0$, gives, since $y_a(1)=J_m(a)$ and $y_a'(1)=aJ_m'(a)$,
+For $a,b>0$ let $y_a(r)=J_m(ar)$ and $y_b(r)=J_m(br)$; each solves \eqref{eq:sl} with
+$\alpha=a$ or $b$. Chapter~4's integrated Green identity with $p=w=r$, $\lambda=a^2,b^2$ (all
+real), and the vanishing term at $r=0$, gives, since $y_a(1)=J_m(a)$ and $y_a'(1)=aJ_m'(a)$
+(chain rule),
 \[
- (a^2-b^2)\int_0^1xy_ay_b\,dx=\bigl[x(y_ay_b'-y_a'y_b)\bigr]_{x=1}
+ (a^2-b^2)\int_0^1y_ay_b\,r\,dr=\bigl[r(y_ay_b'-y_a'y_b)\bigr]_{r=1}
  =bJ_m(a)J_m'(b)-aJ_m'(a)J_m(b).
 \]
 Dividing by $a^2-b^2$ gives
 \begin{equation}
- \int_0^1xJ_m(ax)J_m(bx)\,dx
+ \int_0^1J_m(ar)J_m(br)\,r\,dr
  =\frac{bJ_m(a)J_m'(b)-aJ_m(b)J_m'(a)}{a^2-b^2},\quad a\ne b.
  \label{eq:bessel-cross-integral}
 \end{equation}
 Now choose distinct positive zeros $a=\alpha_{m,j}$ and $b=\alpha_{m,k}$ of $J_m$.
 Both $J_m(a)$ and $J_m(b)$ are zero, so the numerator vanishes while $a^2-b^2\ne0$:
 \begin{equation}
- \int_0^1xJ_m(\alpha_{m,j}x)J_m(\alpha_{m,k}x)\,dx=0,
+ \int_0^1J_m(\alpha_{m,j}r)J_m(\alpha_{m,k}r)\,r\,dr=0,
  \qquad j\ne k.
  \label{eq:bessel-orth-offdiag}
 \end{equation}
@@ -797,7 +807,7 @@ We therefore take a limit, rather than substitute $a=b$ into \eqref{eq:bessel-cr
 \begin{frame}[allowframebreaks=1.00]{Fourier--Bessel normalization: the diagonal case}
 \footnotesize
 To compute the norm at a positive zero $a$ of $J_m$, let $b\to a$ in
-\eqref{eq:bessel-cross-integral}; the left side tends to $\int_0^1xJ_m^2(ax)\,dx$.
+\eqref{eq:bessel-cross-integral}; the left side tends to $\int_0^1J_m^2(ar)\,r\,dr$.
 With $a$ fixed and $J_m(a)=0$, the numerator and denominator are
 \[
   N(b)=bJ_m(a)J_m'(b)-aJ_m(b)J_m'(a)=-aJ_m(b)J_m'(a),\qquad D(b)=a^2-b^2.
@@ -805,7 +815,7 @@ With $a$ fixed and $J_m(a)=0$, the numerator and denominator are
 Both vanish at $b=a$, a $0/0$ form. L'H\^opital in $b$, with
 $N'(b)=-aJ_m'(b)J_m'(a)$ and $D'(b)=-2b$, gives
 \begin{equation}
-  \int_0^1xJ_m^2(ax)\,dx=\lim_{b\to a}\frac{N(b)}{D(b)}
+  \int_0^1J_m^2(ar)\,r\,dr=\lim_{b\to a}\frac{N(b)}{D(b)}
   =\frac{N'(a)}{D'(a)}
   =\frac{-aJ_m'(a)J_m'(a)}{-2a}
   =\frac12\bigl[J_m'(a)\bigr]^2,
@@ -815,7 +825,7 @@ nonzero because the zero $a$ is simple. At a zero the derivative recurrence
 \eqref{eq:rec-derivative-upper} gives $J_m'(a)=\frac{m}{a}J_m(a)-J_{m+1}(a)=-J_{m+1}(a)$,
 and squaring removes the sign. With the off-diagonal case \eqref{eq:bessel-orth-offdiag}:
 \begin{equation}
-  \int_0^1J_m(\alpha_{m,j}x)J_m(\alpha_{m,k}x)x\,dx
+  \int_0^1J_m(\alpha_{m,j}r)J_m(\alpha_{m,k}r)\,r\,dr
   =\frac12J_{m+1}^2(\alpha_{m,j})\delta_{jk}.
   \label{eq:bessel-orth}
 \end{equation}
@@ -823,37 +833,37 @@ and squaring removes the sign. With the off-diagonal case \eqref{eq:bessel-orth-
 
 \begin{frame}[allowframebreaks=1.00]{Fourier--Bessel coefficients}
 \footnotesize
-\textbf{Goal.} Expand a radial drum shape in the modes \(J_m(\alpha_{m,j}x)\) and find the coefficients.
+\textbf{Goal.} Expand a radial drum shape in the modes \(J_m(\alpha_{m,j}r)\) and find the coefficients.
 For a radial function of fixed angular order $m$, write
 \begin{equation}
- f(x)=\sum_{j=1}^{\infty}a_jJ_m(\alpha_{m,j}x),\qquad 0<x<1.
+ f(r)=\sum_{j=1}^{\infty}a_jJ_m(\alpha_{m,j}r),\qquad 0<r<1.
  \label{eq:fourier-bessel}
 \end{equation}
 As for the sine series in Chapter~4, equality means convergence in the weighted
-mean-square norm $\|g\|^2=\int_0^1|g(x)|^2x\,dx$.
+mean-square norm $\|g\|^2=\int_0^1|g(r)|^2r\,dr$.
 
-As for the sine series, multiply by the $k$th mode and the weight $x$,
+As for the sine series, multiply by the $k$th mode and the weight $r$,
 then integrate. Orthogonality \eqref{eq:bessel-orth-offdiag} removes every term except $j=k$,
 and \eqref{eq:bessel-orth} evaluates the surviving norm:
 \begin{align*}
- \int_0^1 f(x)J_m(\alpha_{m,k}x)x\,dx
- &=\sum_{j=1}^{\infty}a_j\int_0^1J_m(\alpha_{m,j}x)J_m(\alpha_{m,k}x)x\,dx\\
- &=a_k\int_0^1J_m^2(\alpha_{m,k}x)x\,dx
+ \int_0^1 f(r)J_m(\alpha_{m,k}r)\,r\,dr
+ &=\sum_{j=1}^{\infty}a_j\int_0^1J_m(\alpha_{m,j}r)J_m(\alpha_{m,k}r)\,r\,dr\\
+ &=a_k\int_0^1J_m^2(\alpha_{m,k}r)\,r\,dr
  =\frac{a_k}{2}J_{m+1}^2(\alpha_{m,k}).
 \end{align*}
 Solving for $a_k$ gives
 \begin{equation}
  a_k=\frac{2}{J_{m+1}^2(\alpha_{m,k})}
-       \int_0^1f(x)J_m(\alpha_{m,k}x)x\,dx.
+       \int_0^1f(r)J_m(\alpha_{m,k}r)\,r\,dr.
  \label{eq:fourier-bessel-coeff}
 \end{equation}
 The modes are complete (a theorem of Sturm--Liouville theory): no radial shape with finite
-$\int_0^1|f|^2x\,dx$ is missed, just as for the sine series.
+$\int_0^1|f|^2r\,dr$ is missed, just as for the sine series.
 
-\textbf{Example: $f=1$, $m=0$.} Put $t=\alpha_kx$ ($\alpha_k=\alpha_{0,k}$) and use
+\textbf{Example: $f=1$, $m=0$.} Put $t=\alpha_kr$ ($\alpha_k=\alpha_{0,k}$), so $r\,dr=t\,dt/\alpha_k^2$, and use
 $\frac{d}{dt}(tJ_1)=tJ_0$, i.e.\ \eqref{eq:product-rec-lower} at $m=1$:
 \[
- \int_0^1J_0(\alpha_kx)\,x\,dx=\frac1{\alpha_k^2}\int_0^{\alpha_k}tJ_0(t)\,dt
+ \int_0^1J_0(\alpha_kr)\,r\,dr=\frac1{\alpha_k^2}\int_0^{\alpha_k}tJ_0(t)\,dt
  =\frac{1}{\alpha_k^2}\bigl[tJ_1(t)\bigr]_0^{\alpha_k}=\frac{J_1(\alpha_k)}{\alpha_k},
  \qquad
  a_k=\frac{2}{\alpha_kJ_1(\alpha_k)}.
@@ -927,7 +937,7 @@ singular radial solutions are the \emph{spherical Bessel functions}
  \label{eq:spherical-jy}
 \end{equation}
 and, with $H_\nu^{(1,2)}=J_\nu\pm iY_\nu$ as in \eqref{eq:hankel1}--\eqref{eq:hankel2}, the
-outgoing and incoming waves are the \emph{spherical Hankel functions}
+travelling waves are the \emph{spherical Hankel functions}
 \begin{equation}
  h_n^{(1)}=j_n+iy_n=\sqrt{\frac{\pi}{2x}}H_{n+1/2}^{(1)},\qquad
  h_n^{(2)}=j_n-iy_n=\sqrt{\frac{\pi}{2x}}H_{n+1/2}^{(2)}.
@@ -973,9 +983,10 @@ For the Hankel functions, use \(\sin x-i\cos x=-i(\cos x+i\sin x)=-ie^{ix}\) and
  h_0^{(1)}=j_0+iy_0=\frac{\sin x-i\cos x}{x}=\frac{-i\,e^{ix}}{x},\qquad
  h_0^{(2)}=j_0-iy_0=\frac{i\,e^{-ix}}{x}.
 \]
-\textbf{In words.} \(xj_0=\sin x=\frac{e^{ix}-e^{-ix}}{2i}\) is a \emph{standing} wave: an outgoing and an incoming
-spherical wave of equal strength. Each \(h_0^{(1,2)}\) is a single \emph{traveling} spherical wave, just as
-for the cylindrical Hankel functions.
+\textbf{In words.} \(xj_0=\sin x=\frac{e^{ix}-e^{-ix}}{2i}\) is a \emph{standing} wave: an incoming and an outgoing
+spherical wave of equal strength. Each \(h_0^{(1,2)}\) is a single \emph{travelling} spherical wave, just as
+for the cylindrical Hankel functions. With our time factor \(e^{+i\omega t}\) and \(x=kr\),
+\(h_0^{(2)}e^{+i\omega t}=\frac{i}{kr}e^{i(\omega t-kr)}\) has phase \(\omega t-kr\): it is the outgoing one.
 
 
 \textbf{Step 4: higher orders from two recurrences.} The product recurrences
@@ -1026,9 +1037,10 @@ So the leading terms are
 The \(1/x\) envelope is spherical spreading (energy \(\propto\) amplitude\(^2\propto1/x^2\), spread over a sphere of
 area \(\propto x^2\)), the analogue of the \(1/\sqrt x\) envelope of the cylindrical \(H_m^{(1,2)}\).
 
-\textbf{Convention flag.} With this chapter's time factor \(e^{-i\omega t}\), \(h_n^{(1)}\) and \(H_\nu^{(1)}\) are outgoing;
-with \(e^{+i\omega t}\), common in applied scattering, \(h_n^{(2)}\) and \(H_\nu^{(2)}\) are. Always state the time
-convention with a Hankel label.
+\textbf{Which is outgoing.} With our time factor \(e^{+i\omega t}\) and \(x=kr\), \(h_n^{(2)}e^{+i\omega t}\) has the phase
+\(\omega t-kr\), so \(h_n^{(2)}\) and \(H_\nu^{(2)}\) are outgoing, \(h_n^{(1)}\) and \(H_\nu^{(1)}\) incoming (same argument as on the
+Hankel slide). \textbf{Convention flag.} Many physics texts use \(e^{-i\omega t}\) instead; then the roles swap and
+\(h_n^{(1)}\), \(H_\nu^{(1)}\) are outgoing. Always state the time convention with a Hankel label.
 
 \textbf{Step 6: small argument} (\(x\to0^+\), \(n\) fixed). First a gamma value: applying \(\Gamma(a+1)=a\Gamma(a)\)
 repeatedly from \(\Gamma(\frac12)=\sqrt\pi\),
@@ -1151,9 +1163,12 @@ with $h_n^{(1)}(x)\sim(-i)^{n+1}e^{ix}/x$ and
 $h_n^{(2)}(x)\sim i^{n+1}e^{-ix}/x$; e.g. $j_0=\sin x/x$ and
 $h_0^{(2)}=ie^{-ix}/x$.
 
+\textbf{Time convention $e^{+i\omega t}$} (with $x=kr$): $H_m^{(2)}$ and $h_n^{(2)}$ are outgoing waves, $H_m^{(1)}$ and
+$h_n^{(1)}$ incoming. (With $e^{-i\omega t}$ the roles swap.)
+
 For the positive zeros $\alpha_{m,j}$ of $J_m$,
 \[
-  \int_0^1J_m(\alpha_{m,j}x)J_m(\alpha_{m,k}x)x\,dx
+  \int_0^1J_m(\alpha_{m,j}r)J_m(\alpha_{m,k}r)\,r\,dr
   =\frac12J_{m+1}^2(\alpha_{m,j})\delta_{jk},
 \]
 with the Fourier--Bessel coefficients

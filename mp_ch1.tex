@@ -141,10 +141,9 @@ zero equals $1$. Therefore
  =1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots.
  \label{eq:exp-series}
 \end{equation}
-The denominator $k!$ grows faster than any power $x^k$, so the terms shrink rapidly
-and the series converges for every $x$, where it represents $e^x$.
-For example, at $x=0.1$ the first three terms give
-$e^{0.1}\approx1+0.1+0.005=1.105$.
+The denominator $k!$ grows faster than any power $x^k$, so the series converges for every $x$.
+Its sum is $e^x$, because the remainder $R_N=e^{c}x^{N+1}/(N+1)!$ (Lagrange's form, $c$ between $0$
+and $x$) tends to $0$. At $x=0.1$ the first three terms give $e^{0.1}\approx1+0.1+0.005=1.105$.
 
 
 \textbf{Cosine and sine.} List the derivative values at zero and divide by the
@@ -305,8 +304,9 @@ So \(e^w=z\) has infinitely many solutions, one for each integer \(k\):
   \label{eq:complex-log-values}
 \end{equation}
 \textbf{Choosing one value: the principal branch.} Restrict the angle to one interval of length
-\(2\pi\), usually \(-\pi<\operatorname{Arg}z<\pi\), and define
-\(\operatorname{Log}z=\log|z|+i\operatorname{Arg}z\). This is a single-valued function on the plane with the half-line \((-\infty,0]\) removed.
+\(2\pi\), usually the principal one, \(-\pi<\operatorname{Arg}z\le\pi\), and define
+\(\operatorname{Log}z=\log|z|+i\operatorname{Arg}z\). This gives one value for every \(z\ne0\). Across the negative real
+axis \(\operatorname{Arg}z\) jumps by \(2\pi\), so \(\operatorname{Log}\) is holomorphic only on the plane with the half-line \((-\infty,0]\) removed.
 \par\framebreak\par
 \textbf{Why something must be removed: the branch point.} Walk once counterclockwise around
 \(0\) on the circle \(z=re^{i\theta}\), letting \(\theta\) increase continuously from \(0\) to \(2\pi\).
@@ -497,7 +497,7 @@ origin (Section~1.2), and that is exactly the value of the integral.
 \footnotesize
 
 \textbf{The question.} The circle computation showed that \(z^n\) with \(n\ge0\) integrates to zero
-around a closed loop. Is that true for every holomorphic function? Cauchy's theorem says yes,
+around a circle. Is that true for every holomorphic function? Cauchy's theorem says yes,
 provided the loop does not surround any point where \(f\) fails to be holomorphic.
 
 A connected open region is \emph{simply connected} if it has no holes (every closed curve in it
@@ -643,11 +643,14 @@ This is the Taylor series. Its coefficients are the ones found by matching deriv
 of the chapter \eqref{eq:taylor-coef}. The new information is \emph{where} the series equals \(f\):
 in every disk around \(z_0\) in which \(f\) is holomorphic.
 
-
+\par\framebreak\par
 \textbf{Consequence: the radius of convergence.} The Taylor series about \(z_0\) converges (and
 equals \(f\)) out to the nearest \emph{singularity} of \(f\), a point where \(f\) cannot be made
 holomorphic (Section~1.6 classifies them). It cannot reach further: a convergent power series is
 holomorphic inside its disk, so it would make \(f\) holomorphic at the singularity, which is impossible.
+(For one branch of a many-valued function such as \(\operatorname{Log}z\), the singularity that counts is the
+branch point \(z=0\), not the cut. The series converges up to the branch point; beyond the cut its sum is
+the neighbouring branch, not the chosen one.)
 
 \textbf{Why complex numbers matter even for real functions.} The series
 \(1/(1+x^2)=1-x^2+x^4-\cdots\) diverges for \(|x|>1\), although \(1/(1+x^2)\) is smooth on the whole
@@ -688,13 +691,17 @@ first disk \(D_0\) and reaches farther, out to \(z=-2\). On the overlap both ser
 \(1/(1-z)\). Choosing new centers again and again gives a chain of disks
 \(D_0\to D_1\to D_2\to\cdots\), and \(f\) is carried step by step through a larger region.
 
-\textbf{Why the result is unique.} Could a different chain of disks give a different function?
-No:
+\textbf{Why the result is unique.} Could a different chain of disks, inside the same connected
+region, give a different function there? No:
 \begin{block}{Identity theorem}
 Let $f,g$ be holomorphic on a connected open set $\Omega$. If they agree on a set with
 a limit point inside $\Omega$ (for example, a sequence $z_n\to a$, a segment, or a small
 disk), then $f=g$ on all of $\Omega$.
 \end{block}
+\emph{Caution.} Both functions must live on the same connected region. Two chains that pass a
+singular point on opposite sides cover different regions, and their results may disagree:
+\(\operatorname{Log}z\) continued from \(1\) to \(-1\) gives \(i\pi\) above the origin and \(-i\pi\) below.
+This is how branches arise.
 \par\framebreak\par
 \begin{columns}[T]
 \column{0.54\textwidth}
@@ -714,8 +721,8 @@ disk), then $f=g$ on all of $\Omega$.
 \end{center}
 \end{columns}
 
-\textbf{Use.} A continuation is unique; and a formula proved on a real segment holds on the whole
-connected domain (Chapter~2 does this for the Gamma function).
+\textbf{Use.} On a given connected region a continuation is unique; and a formula proved on a real
+segment holds on the whole connected domain (Chapter~2 does this for the Gamma function).
 \end{frame}
 
 \begin{frame}[allowframebreaks=1.00]{Laurent series}
@@ -992,7 +999,7 @@ easy: close the real line into a loop, and the residue theorem does the work.
 \end{columns}
 \par\framebreak\par
 \textbf{How to show the arc vanishes: the \(ML\) estimate.} An integral is at most (largest size of
-the integrand) \(\times\) (length of the path). On \(C_R\), let \(M_R\) be the largest value of \(|f|\); the
+the integrand, \(M\)) \(\times\) (length of the path, \(L\)). On \(C_R\), let \(M_R\) be the largest value of \(|f|\); the
 length is \(\pi R\). So
 \[
  \left|\int_{C_R}f(z)\,dz\right|\le\pi R\, M_R .
@@ -1007,7 +1014,8 @@ If \(R\,M_R\to0\), the arc integral vanishes. This happens, for example, when \(
  =2\pi i\sum_{\operatorname{Im}z_k>0}\operatorname{Res}(f,z_k),
  \label{eq:semicircle-result}
 \end{equation}
-the sum running over the poles \(z_k\) of \(f\) in the upper half-plane.
+the sum running over the poles \(z_k\) of \(f\) in the upper half-plane. (We assume that \(f\) has no
+singularity on the real axis and only finitely many poles above it.)
 
 \textbf{Why upward for \(e^{iaz}\), \(a>0\)?} With \(z=x+iy\),
 \(|e^{iaz}|=|e^{iax}|\,|e^{-ay}|=e^{-ay}\). Above the axis (\(y>0\)) this is at most \(1\); below the axis it
@@ -1200,7 +1208,7 @@ main example) come from integrals of the form
 with \(\varphi\) and \(g\) real. We want a simple approximate formula when the parameter \(s\) is large.
 
 \textbf{The idea.} Let \(\varphi\) have a single maximum at an interior point \(x_0\), so
-\(\varphi'(x_0)=0\) and \(\varphi''(x_0)<0\). For large \(s\), the factor \(e^{s\varphi}\) is enormously larger at
+\(\varphi'(x_0)=0\). We assume \(\varphi''(x_0)<0\) (the usual case) and \(g(x_0)\ne0\). For large \(s\), the factor \(e^{s\varphi}\) is enormously larger at
 \(x_0\) than anywhere else: where \(\varphi\) is smaller by \(1\), \(e^{s\varphi}\) is smaller by the factor
 \(e^{-s}\). So only a narrow neighbourhood of \(x_0\) matters, and there the integrand looks like a
 Gaussian bell curve.
@@ -1251,7 +1259,7 @@ idea to complex exponents.
 \footnotesize
 
 \textbf{Why go complex.} Laplace's method needs a real exponent with a peak on the path. The integrals
-for the Bessel and Airy functions (Chapters~3 and~5) have complex exponents: on the real line they
+for the Airy and Bessel functions (Chapters~3 and~5) have complex exponents: on the real line they
 oscillate instead of forming a peak. Complex analysis lets us move the path to where a peak appears.
 
 \textbf{Goal.} Approximate, for a large parameter \(s\),
@@ -1306,7 +1314,8 @@ because \(f'(z_0)=0\):
   f(z)=f(z_0)+\tfrac12 f''(z_0)(z-z_0)^2+O\bigl((z-z_0)^3\bigr).
   \label{eq:saddle-taylor}
 \end{equation}
-Write \(f''(z_0)\) and \(z-z_0\) in polar form, \(f''(z_0)=|f''(z_0)|e^{i\beta}\) and \(z-z_0=re^{i\psi}\). Then
+(\(O(h^3)\) stands for a remainder whose size is at most a constant times \(|h|^3\) when \(h\) is small.) Write \(f''(z_0)\) and \(z-z_0\) in polar form, \(f''(z_0)=|f''(z_0)|e^{i\beta}\) with
+\(\beta=\operatorname{Arg}f''(z_0)\), and \(z-z_0=re^{i\psi}\). Then
 \[
   \tfrac12 f''(z_0)(z-z_0)^2
   =\tfrac12|f''(z_0)|\,r^2\,e^{i(\beta+2\psi)}
@@ -1356,14 +1365,14 @@ By the rescaled Gaussian integral \eqref{eq:gauss-c} with \(c=\tfrac12 s|f''(z_0
   I(s)\sim
   g(z_0)\,e^{sf(z_0)}\;i\,e^{-i\beta/2}\;
   \sqrt{\frac{2\pi}{s|f''(z_0)|}},
-  \qquad \beta=\arg f''(z_0).
+  \qquad \beta=\operatorname{Arg}f''(z_0).
   \label{eq:sd-result}
 \end{equation}
-\textbf{Reading the formula.} \(e^{sf(z_0)}\) is the height of the pass, \(\sqrt{2\pi/(s|f''(z_0)|)}\) the width of
+\textbf{Reading the formula.} \(|e^{sf(z_0)}|\) is the height of the pass, \(\sqrt{2\pi/(s|f''(z_0)|)}\) the width of
 the peak, and \(i\,e^{-i\beta/2}\) the direction in which the path crosses the pass.
 \par\framebreak\par
 \textbf{Laplace's method is the real special case.} Let the path be the real axis and \(f=\varphi\) real,
-with a maximum at \(x_0\): \(\varphi''(x_0)<0\). Then \(\beta=\arg\varphi''(x_0)=\pi\), and
+with a maximum at \(x_0\): \(\varphi''(x_0)<0\). Then \(\beta=\operatorname{Arg}\varphi''(x_0)=\pi\), and
 \(\alpha=i\,e^{-i\pi/2}=i\cdot(-i)=1\). So the real axis is already the descent line, and
 \eqref{eq:sd-result} becomes Laplace's formula \eqref{eq:laplace-real}. The complex method adds one new
 freedom: moving the path to a saddle that the original path does not pass through (example below).
@@ -1375,7 +1384,8 @@ freedom: moving the path to a saddle that the original path does not pass throug
   \item \emph{Several saddles} of the same height: add their contributions.
   \item \emph{Endpoint maximum.} If the highest point is an endpoint of the path rather than a saddle,
         the contribution is smaller. For example, one integration by parts gives
-        \(\int_0^\infty g(t)e^{-st}dt=g(0)/s+O(1/s^2)\), which falls off like \(1/s\), not \(1/\sqrt s\).
+        \(\int_0^\infty g(t)e^{-st}dt=\bigl[-g(t)e^{-st}/s\bigr]_0^\infty+\frac1s\int_0^\infty g'(t)e^{-st}dt=g(0)/s+O(1/s^2)\)
+        (for bounded \(g\), \(g'\), \(g''\); the last integral is again of size \(1/s\)). It falls off like \(1/s\), not \(1/\sqrt s\).
 \end{itemize}
 \end{frame}
 
@@ -1383,7 +1393,7 @@ freedom: moving the path to a saddle that the original path does not pass throug
 \footnotesize
 
 \textbf{Goal.} Approximate the \emph{oscillating} integral \(\int_a^b g(x)\,e^{is\varphi(x)}\,dx\) as \(s\to+\infty\), with \(\varphi\)
-and \(g\) real on the real axis. The answer is \eqref{eq:stationary-phase} below.
+real on the real axis (\(g\) may be complex). The answer is \eqref{eq:stationary-phase} below.
 
 \textbf{Intuition.} Here \(|e^{is\varphi}|=1\): there is no peak at all. Where \(\varphi'\ne0\), the phase \(s\varphi\)
 changes quickly, \(e^{is\varphi}\) goes around the circle many times, and neighbouring pieces cancel.
@@ -1396,7 +1406,7 @@ saddle, with \(f''(x_0)=i\varphi''(x_0)\). On the real axis \(u=\operatorname{Re
 runs at the height of the pass instead of down into the valleys. So we tilt the path at \(x_0\).
 
 
-\textbf{Step 2: the tilt.} Find \(\beta=\arg f''(x_0)\) and \(\alpha=i\,e^{-i\beta/2}\) as in Step~3 of the steepest-descent method.
+\textbf{Step 2: the tilt.} Find \(\beta=\operatorname{Arg}f''(x_0)\) and \(\alpha=i\,e^{-i\beta/2}\) as in Step~3 of the steepest-descent method.
 \begin{itemize}
   \item \(\varphi''(x_0)>0\): \(f''(x_0)=|\varphi''(x_0)|\,e^{i\pi/2}\), so \(\beta=\frac\pi2\) and
         \(\alpha=i\,e^{-i\pi/4}=e^{i\pi/2}e^{-i\pi/4}=e^{i\pi/4}\): a line at \(+45^\circ\).
@@ -1455,8 +1465,8 @@ So
   \qquad
   f(z)=\log(1+z)-t\log z .
 \]
-(The integrand itself is single-valued; we use the principal logarithms only near the positive real
-axis, where the saddle will be.)
+(Here \(\log\) of a complex number means the principal value \(\operatorname{Log}\). We use it only near the
+positive real axis, where the saddle will be; the integrand itself is single-valued.)
 \par\framebreak\par
 \textbf{Step 3: find the saddle.} Differentiate:
 \[
@@ -1548,7 +1558,7 @@ the height of a Gaussian bell of variance \(nt(1-t)\), the binomial variance.
        around every closed contour in it, so contours may be deformed through regions where $f$ is
        holomorphic. Cauchy's integral
        formula gives all derivatives and the Taylor series; the identity theorem makes
-       analytic continuation unique.
+       analytic continuation to a given connected region unique.
  \item A Laurent series is valid on a ring. Its negative powers classify an isolated
        singularity as removable, a pole, or essential. Branch points are not isolated.
  \item The residue is the coefficient $a_{-1}$. The residue theorem evaluates a closed contour

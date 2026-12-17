@@ -50,26 +50,25 @@ Separation of variables turns many partial differential equations (PDEs) into li
 second-order, homogeneous ordinary differential equations. Two recurring examples are
 \begin{itemize}
   \item the \textbf{guitar string}, which gives the harmonic-oscillator equation
-        \[
-          \frac{d^2 y}{dx^2}+k^2y=0,
-        \]
+        $\dfrac{d^2 y}{ds^2}+k^2y=0$,
   \item the \textbf{drum}, which gives Bessel's equation
         \[
-          x^2\frac{d^2y}{dx^2}+x\frac{dy}{dx}+(k^2x^2-m^2)y=0.
+          \rho^2\frac{d^2y}{d\rho^2}+\rho\frac{dy}{d\rho}+(k^2\rho^2-m^2)y=0.
         \]
 \end{itemize}
-Here $k$ is a wave number, and $m$ is the nonnegative integer angular order of a drum
-mode.
-The string equation is solved by $\cos kx$ and $\sin kx$, but Bessel's equation has
+Here $s$ is the position along the string, $\rho$ the distance from the drum's center, $k$ a wave
+number, and $m=0,1,2,\dots$ the angular order of a drum mode. The scaled variable $x=ks$ or
+$x=k\rho$ removes $k$ from both equations, and from then on $x$ is our independent variable.
+The string equation is solved by $\cos x$ and $\sin x$, but Bessel's equation has
 no elementary solutions for integer $m$: we need a systematic series method.
-On an interval where the coefficient of $y''$ is nonzero, a linear homogeneous
+Where the coefficient of $y''$ is nonzero, a linear homogeneous
 second-order equation can be written as
 \[
   y''+P(x)y'+Q(x)y=0.
 \]
 Here \emph{linear} means that $y,y',y''$ occur only to the first power and are not
 multiplied together; \emph{homogeneous} means that the right-hand side is zero.  The
-method of Frobenius is such a series method for this class of equations; it succeeds
+method of Frobenius is a series method for this class; it succeeds
 at ordinary points and regular singular points, defined later.
 \end{frame}
 
@@ -84,7 +83,12 @@ at ordinary points and regular singular points, defined later.
 which it can vanish at both ends. We know the answer ($\cos$ and $\sin$) from calculus; the point
 is to find it with a power-series method that will also work for Bessel's equation.
 
-\textbf{Step 1: insert a power series.}  A string of length $L$ fixed at both ends obeys
+\textbf{Where the equation comes from.} The sideways displacement \(U(s,t)\) of a stretched string obeys the
+wave equation \(U_{tt}=c^2U_{ss}\), with \(c\) the wave speed (Chapter~4 derives it from Newton's law). In a
+\emph{mode} every point moves in step, \(U=y(s)\cos\omega t\). Then \(U_{tt}=-\omega^2y\cos\omega t\) and
+\(U_{ss}=y''\cos\omega t\); cancelling \(\cos\omega t\) gives \(y''+k^2y=0\) with \(k=\omega/c\).
+
+\textbf{Step 1: insert a power series.}  A string of length $L$ fixed at both ends therefore obeys
 \[
  \frac{d^2y}{ds^2}+k^2y=0,\qquad 0\le s\le L,\qquad y(0)=y(L)=0.
 \]
@@ -205,7 +209,7 @@ A nonzero mode has $a_1\ne0$, so
  kL=n\pi,\qquad\text{i.e.}\qquad k_n=\frac{n\pi}{L},\qquad n=1,2,\ldots.
 \]
 The $n$th mode is $y=A\sin x=A\sin(k_ns)$; the fundamental $n=1$ is half a sine wave
-along the string.  The frequency of a mode is proportional to its wave number, so all
+along the string.  The frequency of a mode is proportional to its wave number ($\omega=ck$), so all
 frequencies are integer multiples of the lowest one: this is why a string sounds
 \emph{harmonic}.  The drum will turn out differently.
 
@@ -219,28 +223,34 @@ amplitude or normalization condition is needed.
 \textbf{Goal.} Solve the radial equation of a vibrating circular drum by a series, as we did for
 the string. We will see that a plain Taylor series is not enough, and why.
 
-\textbf{Step 1: the equation.} A drumhead's displacement \(U\) obeys the wave equation \(U_{tt}=c^2\nabla^2U\).
-A vibration mode has the form \(U=u\cos\omega t\); inserting it gives \(\nabla^2u+k^2u=0\) with \(k=\omega/c\).
+\textbf{Step 1: the equation.} A drumhead's displacement \(U\) obeys the two-dimensional wave equation
+\(U_{tt}=c^2\nabla^2U\): the string's \(U_{ss}\) is replaced by the Laplacian \(\nabla^2U\), the sum of the second
+derivatives along the two directions of the drumhead.
+A vibration mode has the form \(U=u\cos\omega t\), with \(u\) a function of position only. Then
+\(U_{tt}=-\omega^2u\cos\omega t\) and \(\nabla^2U=(\nabla^2u)\cos\omega t\); cancelling \(\cos\omega t\) gives
+\(\nabla^2u+k^2u=0\) with \(k=\omega/c\).
+
 In polar coordinates (distance \(\rho\) from the center, angle \(\theta\)) the Laplacian is
 \(\nabla^2u=u_{\rho\rho}+\frac1\rho u_\rho+\frac1{\rho^2}u_{\theta\theta}\) (a formula from multivariable
-calculus). Look for a mode \(u=Y(\rho)\cos(m\theta)\), where \(m=0,1,2,\dots\) is a whole number so that \(u\) returns
-to itself after a full turn. Then \(u_{\rho\rho}=Y''\cos m\theta\), \(u_\rho=Y'\cos m\theta\), \(u_{\theta\theta}=-m^2Y\cos m\theta\).
+calculus). Look for a mode \(u=R(\rho)\cos(m\theta)\), where \(m=0,1,2,\dots\) is a whole number so that \(u\) returns
+to itself after a full turn. Then \(u_{\rho\rho}=R''\cos m\theta\), \(u_\rho=R'\cos m\theta\), \(u_{\theta\theta}=-m^2R\cos m\theta\).
 Cancel \(\cos m\theta\) and multiply by \(\rho^2\):
 \[
- \rho^2Y''(\rho)+\rho Y'(\rho)+(k^2\rho^2-m^2)Y(\rho)=0.
+ \rho^2R''(\rho)+\rho R'(\rho)+(k^2\rho^2-m^2)R(\rho)=0.
 \]
+(In this chapter the letter \(r\) is kept for the exponent of the series, so the radius is called \(\rho\);
+Chapters~4, 5 and~7 call it \(r\).)
 
-
-\textbf{Scale out \(k\).} Remove \(k\) by putting \(x=k\rho\), \(Y(\rho)=y(x)\). By the
-chain rule \(Y'(\rho)=k\,y'(x)\) and \(Y''(\rho)=k^2y''(x)\). Term by term, using \(k\rho=x\):
+\textbf{Scale out \(k\).} Remove \(k\) by putting \(x=k\rho\), \(R(\rho)=y(x)\). By the
+chain rule \(R'(\rho)=k\,y'(x)\) and \(R''(\rho)=k^2y''(x)\). Term by term, using \(k\rho=x\):
 \[
- \rho^2Y''=(k\rho)^2y''=x^2y'',\qquad \rho Y'=(k\rho)\,y'=xy',\qquad (k^2\rho^2-m^2)Y=(x^2-m^2)y .
+ \rho^2R''=(k\rho)^2y''=x^2y'',\qquad \rho R'=(k\rho)\,y'=xy',\qquad (k^2\rho^2-m^2)R=(x^2-m^2)y .
 \]
 This gives Bessel's equation
 \begin{equation}
  x^2y''+xy'+(x^2-m^2)y=0.\label{eq:bessel}
 \end{equation}
-The rim \(\rho=R\) is now \(x=kR\); we return to it once we have a solution.
+If the drum has radius \(a\), the rim \(\rho=a\) is now \(x=ka\); we return to it once we have a solution.
 
 
 \textbf{Step 2: why a plain Taylor series is not enough.} Divide \eqref{eq:bessel} by \(x^2\):
@@ -410,7 +420,7 @@ be zero. Take the drum mode \(\nu=m=1\): the equation is \(n(n-2)a_n+a_{n-2}=0\)
   \item For \(m=0\) the two roots are the same, \(r=0\), so there is only one series anyway.
 \end{itemize}
 So for integer order the second solution is not a pure Frobenius series. It is called \(Y_m\); it
-blows up at the origin, and we construct it later in this chapter by reduction of order.
+blows up at the origin, and we construct it in \S3.3 by reduction of order.
 \par\framebreak\par
 \textbf{Noninteger order: both roots work.} Now let \(\nu>0\) not be an integer.
 
@@ -502,13 +512,13 @@ So \(J_0(0)=1\), while for \(m\ge1\), \(J_m\) vanishes at the center like \(x^m\
 amplitude that shrinks slowly, and so has infinitely many positive zeros. (Chapter~5 derives the
 precise large-\(x\) form.)
 \par\framebreak\par
-\textbf{The drum frequencies.} Let the drum have radius \(R\), clamped at the rim. The mode
-\(J_m(k\rho)\) must vanish at \(\rho=R\): \(J_m(kR)=0\). Write \(\alpha_{m,j}\) for the \(j\)-th positive zero of
-\(J_m\). Then \(kR\) must be one of these zeros:
+\textbf{The drum frequencies.} Let the drum have radius \(a\), clamped at the rim. The mode
+\(J_m(k\rho)\) must vanish at \(\rho=a\): \(J_m(ka)=0\). Write \(\alpha_{m,j}\) for the \(j\)-th positive zero of
+\(J_m\). Then \(ka\) must be one of these zeros:
 \[
- k_{m,j}=\frac{\alpha_{m,j}}{R}.
+ k_{m,j}=\frac{\alpha_{m,j}}{a}.
 \]
-The frequencies are proportional to \(k\), hence to the zeros of \(J_m\).
+The frequencies are \(\omega=ck\), proportional to \(k\) and hence to the zeros of \(J_m\).
 
 \textbf{A drum is not harmonic.} For \(m=0\), \(\alpha_{0,j}\approx2.405,\ 5.520,\ 8.654\), in ratios
 \(1:2.30:3.60\). For the string the ratios were \(1:2:3\) (from \(kL=n\pi\)), which is why a string sounds
@@ -864,7 +874,7 @@ give a power series factor) yields the integrand \(z^{-(p_0+2r_1)}(1+c_1z+\cdots
 unless \(c_N=0\), which is the ``consistent'' case of the classification slide.
 \end{frame}
 
-\begin{frame}[allowframebreaks=1.00]{Reduction-of-order example: Bessel's second solution}
+\begin{frame}[allowframebreaks=1.00]{Reduction-of-order example: Bessel's second solution $Y_m$}
 \footnotesize
 \textbf{Goal.} For integer \(m\) the root \(r=-m\) gave no series. Build the missing second solution
 with the reduction formula \eqref{eq:reduction}, starting from the known solution \(v=J_m\).
@@ -876,46 +886,39 @@ interval of \((0,\infty)\) where \(J_m\ne0\), with a reference point \(x_*>0\) i
  \qquad
  \exp\Bigl(-\int_{x_*}^{s}\frac{dt}{t}\Bigr)=e^{-\log(s/x_*)}=\frac{x_*}{s}.
 \]
-\textbf{Step 2: the second solution.} Insert this and \(v=J_m\) into \eqref{eq:reduction}:
-\(y_2=J_m(x)\int_{x_*}^x\frac{x_*/s}{J_m(s)^2}\,ds\). The constant factor \(x_*\) does not matter (any multiple
-of a solution is a solution), so drop it:
-\begin{equation}
-  \widetilde Y_m(x)=J_m(x)
-  \int_{x_*}^{x}\frac{ds}{s\,J_m^2(s)}.
-  \label{eq:Ytilde}
-\end{equation}
-\textbf{Step 3: its Wronskian.} \eqref{eq:reduction} has \(W=e^{-\int P}=x_*/x\); dropping the factor \(x_*\)
-divides this by \(x_*\):
+\textbf{Step 2: insert into the formula.} With this factor and \(v=J_m\), \eqref{eq:reduction} gives a second
+solution, and the ``Independence'' remark below \eqref{eq:reduction} gives its Wronskian:
 \[
- W[J_m,\widetilde Y_m]=\frac1x\neq0 .
+ y_2(x)=x_*\,J_m(x)\int_{x_*}^{x}\frac{ds}{s\,J_m^2(s)},
+ \qquad
+ W[J_m,y_2]=\frac{x_*}{x}.
 \]
 \par\framebreak\par
-\textbf{Step 4: the standard normalization.} The function used everywhere, \(Y_m\) (full definition in
-Chapter~5), is scaled so that
-\[
- W[J_m,Y_m]=\frac{2}{\pi x}.
-\]
-This is a convention, like choosing \(a_0=1/(2^mm!)\) for \(J_m\). (Chapter~5 shows why it is the natural one:
-it makes \(Y_m\) look like \(J_m\) shifted by a quarter period far from the origin.)
-
-\textbf{Step 5: relate \(Y_m\) to \(\widetilde Y_m\).} \(J_m\) and \(\widetilde Y_m\) are two independent solutions, so
-every solution is a combination of them: \(Y_m=\alpha\widetilde Y_m+CJ_m\). The Wronskian is linear in its
-second slot and \(W[J_m,J_m]=0\), so
-\[
- W[J_m,Y_m]=\alpha\,W[J_m,\widetilde Y_m]+C\,W[J_m,J_m]=\frac{\alpha}{x}.
-\]
-Setting this equal to \(\frac2{\pi x}\) gives \(\alpha=\frac2\pi\):
+\textbf{Step 3: choose the constant in front.} A constant multiple of a solution is again a solution, so the
+factor \(x_*\) in front is ours to choose. Every book and table uses \(\frac2\pi\) in its place. This defines the
+\emph{Bessel function of the second kind} (or \emph{Neumann function}) of integer order \(m\):
 \begin{equation}
- Y_m(x)=\frac2\pi\widetilde Y_m(x)+C J_m(x).
+ Y_m(x)=\frac2\pi\,J_m(x)\int_{x_*}^{x}\frac{ds}{s\,J_m^2(s)}+C\,J_m(x).
  \label{eq:Ym}
 \end{equation}
-The Wronskian fixes the scale \(\frac2\pi\) but not \(C\). (Changing \(x_*\) also changes only \(C\).)
+The last term only adds a multiple of the first solution, and changing \(x_*\) changes only \(C\).
+Chapter~5 fixes the standard value of \(C\); nothing in this chapter depends on it.
+
+\textbf{Step 4: its Wronskian.} Replacing \(x_*\) by \(\frac2\pi\) in Step~2 turns \(\frac{x_*}{x}\) into \(\frac{2}{\pi x}\). The
+Wronskian is linear in its second slot and \(W[J_m,J_m]=0\), so the term \(CJ_m\) adds nothing:
+\[
+ W[J_m,Y_m]=\frac{2}{\pi x}\ne0 .
+\]
+So \(Y_m\) is independent of \(J_m\): together they give every solution of Bessel's equation.
+
+\textbf{Why \(\frac2\pi\)?} It is a convention, like choosing \(a_0=1/(2^mm!)\) for \(J_m\). Chapter~5 shows why it is the
+natural one: far from the origin it makes \(Y_m\) look like \(J_m\) shifted by a quarter period.
 \end{frame}
 
 \begin{frame}[allowframebreaks=1.00]{Near the origin, $Y_m$ blows up}
 \footnotesize
-\textbf{Goal.} Show that \(Y_m\) is infinite at \(x=0\). This is why a drum, whose displacement is finite at
-the center, uses only \(J_m\).
+\textbf{Goal.} Show that \(Y_m\) is infinite at \(x=0\), and find how fast it grows. This is why a drum, whose
+displacement is finite at the center, uses only \(J_m\).
 
 \textbf{Case \(m\ge1\).}
 \begin{itemize}
@@ -929,22 +932,24 @@ the center, uses only \(J_m\).
         \[
          \int_{x_*}^{x}\frac{ds}{sJ_m^2(s)}\approx-\frac{2^{2m}(m!)^2}{2m}\,x^{-2m}+\text{const}.
         \]
-  \item \emph{Multiply by \(J_m(x)\approx\frac{x^m}{2^m\,m!}\).} Using \(\frac{m!}{m}=(m-1)!\):
+  \item \emph{Multiply by \(\frac2\pi J_m(x)\approx\frac2\pi\cdot\frac{x^m}{2^m\,m!}\)}, as \eqref{eq:Ym} says. Using \(\frac{m!}{m}=(m-1)!\):
         \[
-         \widetilde Y_m(x)\approx-\frac{2^{2m}(m!)^2}{2m}\,x^{-2m}\cdot\frac{x^m}{2^m\,m!}
-         =-\frac{2^{m}\,m!}{2m}\,x^{-m}
-         =-2^{m-1}(m-1)!\;x^{-m},
+         Y_m(x)\approx-\frac2\pi\cdot\frac{2^{2m}(m!)^2}{2m}\,x^{-2m}\cdot\frac{x^m}{2^m\,m!}
+         =-\frac2\pi\cdot\frac{2^{m}\,m!}{2m}\,x^{-m}
+         =-\frac{(m-1)!}{\pi}\Bigl(\frac2x\Bigr)^{m},
         \]
-        which tends to \(-\infty\) as \(x\to0^+\).
+        which tends to \(-\infty\) as \(x\to0^+\). (The constant of the integral and the term \(CJ_m\) only
+        contribute multiples of \(J_m\approx x^m\), which stay bounded.)
 \end{itemize}
 \par\framebreak\par
 \textbf{Case \(m=0\).} \(J_0(s)=1-\frac{s^2}{4}+\cdots\), so \(J_0^2\approx1-\frac{s^2}2\) and
 \(\frac{1}{sJ_0^2(s)}\approx\frac1s\bigl(1+\frac{s^2}{2}\bigr)=\frac1s+\frac s2\). Integrating,
-\(\int_{x_*}^x\approx\log x+\text{const}\). Multiplying by \(J_0(x)\approx1\):
-\(\widetilde Y_0(x)\approx\log x\to-\infty\).
-
-\textbf{For \(Y_m\) itself.} By \eqref{eq:Ym}, \(Y_m=\frac2\pi\widetilde Y_m+CJ_m\), and \(CJ_m\) stays bounded. So \(Y_m\)
-blows up the same way. (Chapter~5 gives the exact constants.)
+\(\int_{x_*}^x\approx\log x+\text{const}\). Multiplying by \(\frac2\pi J_0(x)\approx\frac2\pi\):
+\[
+ Y_0(x)\approx\frac2\pi\log x\to-\infty .
+\]
+(Chapter~5 recovers both results from its general definition of \(Y_\nu\), and finds the constant that
+accompanies \(\log x\).)
 
 \textbf{The hidden logarithm.} For \(m\ge1\) a logarithm is present too, just weaker than \(x^{-m}\). The
 expansion of \(1/(sJ_m^2)\) also contains a \(1/s\) term; for example, with
@@ -953,7 +958,7 @@ expansion of \(1/(sJ_m^2)\) also contains a \(1/s\) term; for example, with
  \frac{1}{sJ_1^2(s)}=\frac{4}{s^3}\Bigl(1-\frac{s^2}{8}+\cdots\Bigr)^{-2}
  =\frac4{s^3}\Bigl(1+\frac{s^2}{4}+\cdots\Bigr)=\frac4{s^3}+\frac1s+\cdots .
 \]
-The \(1/s\) term integrates to \(\log x\), so \(\widetilde Y_m\) contains a piece \(J_m(x)\log x\). This is the
+The \(1/s\) term integrates to \(\log x\), so \(Y_m\) contains a piece \(\frac2\pi J_m(x)\log x\). This is the
 logarithm forced by the failed step \(n=2m\) of the Frobenius recurrence.
 \end{frame}
 

@@ -73,17 +73,21 @@ differentiate, integrate, and use in later chapters. Write \(\mathbb N=\{1,2,\do
 \begin{frame}[allowframebreaks=1.00]{Block stacking and the harmonic numbers}
 \footnotesize
 
-\textbf{The question.} We stack \(n\) identical blocks at the edge of a table. Each block has
+\textbf{The question.} We stack \(n\) identical blocks at the edge of a table, one on top of
+another (a single tower, one block on each level). Each block has
 length \(2\) and mass \(1\). How far can the top block stick out past the edge without the
-stack falling? Call this largest overhang \(H_n\). Put the table edge at \(x=0\), with the
-table at \(x<0\).
+tower falling? Call this largest overhang \(H_n\). Put the table edge at \(x=0\), with the
+table at \(x<0\). (With several blocks on one level one can reach further; we do not need that.)
 
-\textbf{The balance rule.} A stack does not tip as long as its center of mass is not past the
-edge. The best we can do is to put the center of mass exactly at the edge, \(x=0\).
+\textbf{The balance rule.} Gravity acts on a body as if all its mass sat at its center of mass. If that
+point is above the table, the weight presses the stack down onto the table; if it is past the edge,
+the weight turns the stack about the edge and it falls. So a stack does not tip as long as its center
+of mass is not past the edge, and the best we can do is to put the center of mass exactly at the
+edge, \(x=0\).
 
 \textbf{One block.} Its center of mass is its midpoint. Put the midpoint at \(x=0\): the block
 sticks out by half its length, so \(H_1=1\).
-
+\par\framebreak\par
 \textbf{From \(n-1\) blocks to \(n\) blocks.} Suppose \(n-1\) blocks are already stacked with
 their center of mass at the edge and overhang \(H_{n-1}\).
 \begin{itemize}
@@ -108,7 +112,7 @@ their center of mass at the edge and overhang \(H_{n-1}\).
   \label{eq:harmonic}
 \end{equation}
 
-
+\par\framebreak\par
 \textbf{Names.} The infinite series \(1+\tfrac12+\tfrac13+\cdots\) is the \emph{harmonic series}.
 Its partial sums \(H_n\) are the \emph{harmonic numbers}:
 \(H_1=1\), \(H_2=\tfrac32\), \(H_3=\tfrac{11}{6}\), \(H_4=\tfrac{25}{12}\), \dots
@@ -445,7 +449,9 @@ numerator below is given by the integral, so the right side is known:
 \end{equation}
 This defines \(\Gamma\) everywhere except where a denominator factor is zero, that is, at
 \(z=0,-1,-2,\dots\). (Choosing a larger \(m\) gives the same value, by the recursion, so the
-definition is consistent.)
+definition is consistent.) The recursion \(\Gamma(z+1)=z\,\Gamma(z)\) still holds for the extended
+function: by \eqref{eq:gamma-continue}, \(\Gamma(z+1)=\Gamma(z+m)/[(z+1)\cdots(z+m-1)]\), which is \(z\) times
+\(\Gamma(z)=\Gamma(z+m)/[z(z+1)\cdots(z+m-1)]\).
 \par\framebreak\par
 \textbf{What happens at \(z=0,-1,-2,\dots\)?} Look near \(z=-n\) (\(n=0,1,2,\dots\)). Write
 \(z=-n+\varepsilon\) with \(\varepsilon\) small, and use \eqref{eq:gamma-continue} with \(m=n+1\).
@@ -501,7 +507,7 @@ The numerator is positive, since \(x+n+1\) lies in \((1,2)\). In the denominator
 \footnotesize
 \textbf{Why we want it.} So far, values of \(\Gamma\) on the left come only from dividing again
 and again. The reflection formula relates \(\Gamma(z)\) to \(\Gamma(1-z)\) in one step. (The points
-\(z\) and \(1-z\) are mirror images about \(\tfrac12\).) Chapter~5 uses it for the Bessel functions
+\(z\) and \(1-z\) lie opposite each other about the point \(\tfrac12\): their midpoint is \(\tfrac12\).) Chapter~5 uses it for the Bessel functions
 of the second kind.
 \begin{block}{Euler's reflection formula}
 \vspace{-1.2ex}
@@ -545,13 +551,15 @@ positive, so the order of integration may be swapped):
 \par\framebreak\par
 \textbf{Step 3: use Chapter~1.} There a keyhole contour gave
 \(\int_0^\infty x^{-b}(1+x)^{-1}dx=\pi/\sin(\pi b)\) for \(0<b<1\). Our integral is this with
-\(b=1-a\) (then \(x^{-b}=x^{a-1}\)), and \(\sin(\pi-\pi a)=\sin(\pi a)\). So
+\(b=1-a\) (then \(x^{-b}=x^{a-1}\), and \(0<a<1\) gives \(0<b<1\)), and \(\sin(\pi b)=\sin(\pi-\pi a)=\sin(\pi a)\). So
 \[
   \Gamma(a)\Gamma(1-a)=\frac{\pi}{\sin(\pi a)},\qquad 0<a<1.
 \]
 
 \textbf{Step 4: extend to all \(z\notin\mathbb Z\).} Both sides of \eqref{eq:gamma-reflect} are
-analytic on \(\mathbb C\setminus\mathbb Z\) (the plane with the integers removed), and they agree
+analytic on \(\mathbb C\setminus\mathbb Z\) (the plane with the integers removed): \(\Gamma(z)\) is analytic
+except at \(0,-1,-2,\dots\), \(\Gamma(1-z)\) except at \(1,2,3,\dots\), and \(\pi/\sin(\pi z)\) except where
+\(\sin(\pi z)=0\), at the integers. They agree
 on the segment \((0,1)\). The identity theorem of Chapter~1 says: two analytic functions that
 agree on a segment agree on their whole connected domain. So the formula holds at every
 noninteger \(z\).
@@ -1130,7 +1138,8 @@ substitute \(u=nt\), to turn \(e^{-nt}\) into \(e^{-u}\). Then \(t=u/n\), \(dt=d
   \label{eq:zeta-term}
 \end{equation}
 \textbf{Step 3: add up the terms.} Divide \eqref{eq:zeta-term} by \(\Gamma(s)\) and sum over \(n\).
-Moving the sum inside the integral,
+Move the sum inside the integral (allowed here: for real \(s>1\) every term is positive, and for
+complex \(s\) each term is no larger in size than the one with \(\operatorname{Re}s\)):
 \[
   \zeta(s)=\sum_{n=1}^{\infty}n^{-s}
   =\frac1{\Gamma(s)}\sum_{n=1}^{\infty}\int_0^\infty t^{s-1}e^{-nt}\,dt
@@ -1161,12 +1170,18 @@ Moving the sum inside the integral,
   \zeta(2)=\sum_{n=1}^{\infty}\frac1{n^2}=\frac{\pi^2}{6}\approx1.6449,\qquad
   \zeta(4)=\sum_{n=1}^{\infty}\frac1{n^4}=\frac{\pi^4}{90}.
 \]
-Check: the first \(100\) terms of \(\zeta(2)\) already sum to \(1.6350\). The first is the Basel
-identity; Chapter~7 uses it for the string spectrum.
+Check: the first \(100\) terms of \(\zeta(2)\) sum to \(1.6350\); the missing tail is about
+\(\int_{100}^\infty dx/x^2=0.01\). We quote both values without proof. The first is the Basel
+identity; Chapter~7 uses it for the string spectrum, and its Green-function sum gives a second
+route to \(\zeta(2)\).
 
-\textbf{Application: black-body radiation.} In Planck's law, with \(t=h\nu/(k_BT)\), the factor
-\(1/(e^t-1)\) is the average number of photons in a mode. The total radiated energy (the
-Stefan--Boltzmann \(T^4\) law) contains the integral \(\int_0^\infty t^3/(e^t-1)\,dt\). By
+\textbf{Application: black-body radiation.} A hot body radiates light of every frequency \(\nu\).
+Planck's law says how the energy is shared: the energy per unit frequency is proportional to
+\(\nu^3/(e^{h\nu/(k_BT)}-1)\), where \(T\) is the temperature and \(h\), \(k_B\) are constants. (The factor
+\(1/(e^{t}-1)\) with \(t=h\nu/(k_BT)\) is the average number of photons in a mode; each photon carries the energy
+\(h\nu\), and the number of modes grows like \(\nu^2\).) To get the total energy, integrate over \(\nu\). With
+\(\nu=(k_BT/h)\,t\), the factor \(\nu^3\,d\nu\) becomes \((k_BT/h)^4\,t^3\,dt\): the total is proportional to \(T^4\)
+(the Stefan--Boltzmann law) times the number \(\int_0^\infty t^3/(e^t-1)\,dt\). By
 \eqref{eq:zeta-int} with \(s=4\), together with \(\Gamma(4)=3!=6\),
 \[
   \int_0^\infty\frac{t^3}{e^t-1}\,dt=\Gamma(4)\,\zeta(4)=6\cdot\frac{\pi^4}{90}=\frac{\pi^4}{15}.

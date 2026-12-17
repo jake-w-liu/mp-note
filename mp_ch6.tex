@@ -43,10 +43,11 @@
 
 \begin{frame}{Where we are going}
 \footnotesize
-This chapter studies four families of \textbf{orthogonal polynomials} that arise by
-separating variables in Laplace, Poisson, Helmholtz, and Schr\"odinger problems.
-``Orthogonal'' means a weighted inner product of distinct-degree polynomials vanishes;
-the interval and weight depend on the family.
+This chapter studies four families of \textbf{orthogonal polynomials}. Three arise by separating
+variables: Legendre from Laplace's equation on a sphere, Hermite and Laguerre from the
+Schr\"odinger equation. The fourth, Chebyshev, is the cosine in disguise,
+$T_n(\cos\theta)=\cos n\theta$. ``Orthogonal'' means that the weighted inner product of two
+polynomials of different degree vanishes; the interval and weight depend on the family.
 
 \smallskip
 \textbf{The picture to keep in mind:} each family is a ``Fourier series'' basis for its own
@@ -145,8 +146,8 @@ the potential of charges near a sphere. Separation of variables will split it in
 equation, solved here, and an angular equation, solved on the next slides, whose solutions are
 the Legendre polynomials.
 
-In spherical coordinates $r$ is radius, $\theta$ is the polar angle measured from
-the positive vertical axis, and $\phi$ is the azimuthal angle around that axis.
+In spherical coordinates $r$ is the radius, $\theta$ is the polar angle measured from
+the polar axis (the $z$-axis), and $\phi$ is the azimuthal angle around that axis.
 The spherical Laplacian (from multivariable calculus) is
 \begin{equation}
   \nabla^2\psi
@@ -702,7 +703,9 @@ Therefore the Fourier--Legendre expansion is
   a_2=\frac52\cdot2\int_0^1x\,\frac{3x^2-1}{2}\,dx=\frac52\Bigl(\frac34-\frac12\Bigr)=\frac58,
 \]
 so, with $S_N=\sum_{n\le N}a_nP_n$, $|x|\approx S_2(x)=\frac12+\frac58P_2(x)=\frac{3+15x^2}{16}$.
-By orthogonality, $\int_{-1}^1(f-S_N)^2dx=\int_{-1}^1f^2dx-\sum_{n\le N}a_n^2\frac{2}{2n+1}$, so each
+Expand $(f-S_N)^2$ and use \eqref{eq:fourier-legendre-coeff} and orthogonality:
+$\int fS_N=\int S_N^2=\sum_{n\le N}a_n^2\frac{2}{2n+1}$. Hence
+$\int_{-1}^1(f-S_N)^2dx=\int_{-1}^1f^2dx-\sum_{n\le N}a_n^2\frac{2}{2n+1}$, so each
 added term can only lower the error:
 \[
   \int_{-1}^1\bigl(|x|-S_N\bigr)^2dx=
@@ -776,7 +779,8 @@ Step~1 of the axisymmetric slide, and $\sin^2\theta=1-x^2$. Hence
   \label{eq:assoc-legendre-general}
 \end{equation}
 As in Step~3 of the axisymmetric slide, finiteness at both poles fixes the eigenvalues:
-$\lambda=n(n+1)$ with $n=|m|,|m|+1,\ldots$, and the equation becomes
+$\lambda=n(n+1)$ with $n=|m|,|m|+1,\ldots$ (we quote this without proof; the construction
+below shows that these values do give finite solutions), and the equation becomes
 \begin{equation}
  (1-x^2)v''-2xv'+\left[n(n+1)-\frac{m^2}{1-x^2}\right]v=0.
  \label{eq:assoc-legendre-expanded}
@@ -838,19 +842,21 @@ by \eqref{eq:legendre-m-deriv}. So \(P_n^m\) solves the associated Legendre equa
 For $m=0$ the construction returns $P_n$; for $m>n$ the derivative is zero, matching $n\ge|m|$.
 
 \textbf{Spherical harmonics: name the angular modes.}
-An unnormalized angular basis is
+They are the \emph{spherical harmonics}
 \[
-  \mathcal Y_n^m(\theta,\phi)
-    =P_n^{|m|}(\cos\theta)\,e^{im\phi},
-  \qquad -n\le m\le n.
+  Y_n^m(\theta,\phi)
+    =N_{nm}\,P_n^{|m|}(\cos\theta)\,e^{im\phi},
+  \qquad -n\le m\le n,\qquad
+  N_{nm}=\sqrt{\frac{2n+1}{4\pi}\,\frac{(n-|m|)!}{(n+|m|)!}} .
 \]
-The normalized spherical harmonics $Y_n^m$ differ from it by a constant and a fixed phase.
+The constant $N_{nm}$ only fixes the size: it makes the integral of $|Y_n^m|^2$ over the sphere equal to $1$
+(quoted without proof; some texts add a sign $(-1)^m$ for $m<0$).
 Combining the radial factors \eqref{eq:spherical-radial-powers} (keep $r^n$, regular at the origin)
 with these angular factors, the regular interior expansion is
 \begin{equation}
   \psi_{\mathrm{int}}(r,\theta,\phi)
     =\sum_{n=0}^{\infty}\sum_{m=-n}^{n}
-      a_{nm}r^n\mathcal Y_n^m(\theta,\phi),
+      a_{nm}r^nY_n^m(\theta,\phi),
   \label{eq:laplace3d-sol}
 \end{equation}
 and the decaying exterior expansion uses $r^{-n-1}$ instead of $r^n$. There the $n=0,1,2$
@@ -1187,8 +1193,9 @@ normalized by $L_n(0)=1$.
 
 \textbf{Step 1: power series and coefficient recurrence.}
 The point $x=0$ is regular singular (Chapter~3). Dividing by $x$ gives $P=(1-x)/x$ and $Q=n/x$,
-so $p_0=\lim_{x\to0}xP=1$, $q_0=\lim_{x\to0}x^2Q=0$, and the indicial equation
-$r(r-1)+p_0r+q_0=0$ becomes $r^2=0$. The root $r=0$ is repeated, so one solution is an
+so $p_0=\lim_{x\to0}xP=1$, $q_0=\lim_{x\to0}x^2Q=0$. Call the exponent of the Frobenius series $\sigma$
+(Chapter~3 called it $r$, which is a radius on this slide). The indicial equation
+$\sigma(\sigma-1)+p_0\sigma+q_0=0$ becomes $\sigma^2=0$. The root $\sigma=0$ is repeated, so one solution is an
 ordinary power series and the other contains $\log x$ (Chapter~3). We keep the solution
 that is finite at the origin.
 
@@ -1239,7 +1246,7 @@ $\bigl(xe^{-x}y'\bigr)'=e^{-x}\bigl[xy''+(1-x)y'\bigr]$ produces the SL form
 $\bigl(xe^{-x}y'\bigr)'+ne^{-x}y=0$ ($p=xe^{-x}$, $w=e^{-x}$, eigenvalue $n$).
 As for Legendre and Hermite, the Chapter~4 boundary term
 $xe^{-x}(L_nL_m'-L_n'L_m)$ vanishes at both ends: at $x=0$ because of the factor $x$,
-and as $x\to\infty$ because $e^{-x}$ beats any polynomial. Hence, for $n\ne m$,
+and as $x\to\infty$ because $e^{-x}$ beats any polynomial. By Chapter~4, for $n\ne m$,
 \begin{equation}
   \int_0^{\infty}L_n(x)L_m(x)e^{-x}\,dx=0.
   \label{eq:laguerre-ortho}
@@ -1254,7 +1261,7 @@ The \(j\)-th derivative of \((1-t)^{-(k+1)}\) at \(t=0\) is \((k+1)(k+2)\cdots(k
 \((1-t)^{-(k+1)}=\sum_{j\ge0}\binom{k+j}{k}t^j\). The coefficient of \(t^n\) collects \(j=n-k\) for \(k=0,\dots,n\):
 \(\sum_{k=0}^{n}\frac{(-x)^k}{k!}\binom nk=L_n(x)\) by \eqref{eq:laguerre-series}.
 \par\framebreak\par
-\textbf{Step 4: the norm, by Hermite's trick.} For \(0\le s,t<1\), multiply two generating functions:
+\textbf{Step 4: the norm, by the same trick as for Hermite.} For \(0\le s,t<1\), multiply two generating functions:
 \[
  \int_0^\infty e^{-x}g(x,s)g(x,t)\,dx=\frac{1}{(1-s)(1-t)}\int_0^\infty e^{-cx}\,dx,\qquad
  c=1+\frac{s}{1-s}+\frac{t}{1-t}.
@@ -1353,15 +1360,15 @@ $1-te^{-i\theta}$, using $(1-te^{i\theta})(1-te^{-i\theta})=1-2t\cos\theta+t^2$:
 (The denominator is real, and \(\operatorname{Re}(1-te^{-i\theta})=1-t\cos\theta=1-xt\).)
 
 \textbf{Differential equation via the chain rule.}
-Set $x=\cos\theta$ and $Y(\theta):=T_n(\cos\theta)=\cos(n\theta)$, so
-$Y''(\theta)=-n^2 Y(\theta)$.  The chain rule with $dx/d\theta=-\sin\theta$ gives
-$dY/d\theta=-\sin\theta\,T_n'(x)$; differentiating once more (product rule),
+Set $x=\cos\theta$ and $v(\theta):=T_n(\cos\theta)=\cos(n\theta)$, so
+$v''(\theta)=-n^2 v(\theta)$.  The chain rule with $dx/d\theta=-\sin\theta$ gives
+$dv/d\theta=-\sin\theta\,T_n'(x)$; differentiating once more (product rule),
 \[
-  \frac{d^2Y}{d\theta^2}
+  \frac{d^2v}{d\theta^2}
   =-\cos\theta\,T_n'(x)-\sin\theta\bigl(-\sin\theta\,T_n''(x)\bigr)
   =-\cos\theta\,T_n'(x)+\sin^2\theta\,T_n''(x).
 \]
-Substitute $\cos\theta=x$, $\sin^2\theta=1-x^2$ and $Y''=-n^2T_n$; this is the Chebyshev equation
+Substitute $\cos\theta=x$, $\sin^2\theta=1-x^2$ and $v''=-n^2T_n$; this is the Chebyshev equation
 \begin{equation}
   (1-x^2)T_n''(x)-xT_n'(x)+n^2T_n(x)=0.
   \label{eq:cheby-eq}
@@ -1392,7 +1399,8 @@ $T_n(\cos\theta)=\cos(n\theta)$ keeps every $T_n$ between $-1$ and $1$ on $[-1,1
 \end{equation}
 The angles are equally spaced, but $x=\cos\theta$ crowds the nodes near $\pm1$. Among all
 choices of $n$ points in $[-1,1]$, these make the largest value of $|\prod_k(x-x_k)|$ as small as
-possible: the product is then $2^{1-n}T_n(x)$, whose largest size is $2^{1-n}$. That product controls the error of polynomial interpolation,
+possible: the product is then $2^{1-n}T_n(x)$ ($T_n$ has these $n$ zeros and leading coefficient
+$2^{n-1}$, so $T_n=2^{n-1}\prod_k(x-x_k)$), whose largest size is $2^{1-n}$. That product controls the error of polynomial interpolation,
 so the Chebyshev nodes are excellent interpolation points.
 
 \textbf{Orthogonality.}

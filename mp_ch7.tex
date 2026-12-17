@@ -134,9 +134,14 @@ we check which later).
 since \(\eta(0)=\eta(1)=0\).
 
 \textbf{Step 2: conclude \(u''=0\).} This integral must be zero for every \(\eta\). That forces \(u''=0\)
-everywhere. \emph{Why:} if \(u''(x_0)\ne0\), say \(u''(x_0)>0\), then \(u''>0\) on a small interval around \(x_0\).
-Choose \(\eta\) to be a small bump, positive on that interval and zero elsewhere. Then \(\int u''\eta\,dx>0\), a
-contradiction.
+everywhere (we assume \(u''\) is continuous). \emph{Why:} if \(u''(x_0)\ne0\), say \(u''(x_0)>0\), then by
+continuity \(u''>0\) on a small interval \(|x-x_0|<h\). Choose \(\eta\) to be a small bump, positive on that
+interval and zero elsewhere, for example
+\[
+ \eta(x)=\bigl[h^2-(x-x_0)^2\bigr]^2\ \ \text{for }|x-x_0|<h,\qquad \eta(x)=0\ \ \text{otherwise}
+\]
+(it joins zero smoothly, and \(\eta(0)=\eta(1)=0\)). Then \(\int u''\eta\,dx>0\), a contradiction. The case
+\(u''(x_0)<0\) is the same with the sign reversed. We call this the \emph{bump argument}.
 
 \textbf{Step 3: solve.} \(u''=0\) gives \(u(x)=A+Bx\). The end conditions \(u(0)=0\), \(u(1)=1\) give \(A=0\), \(B=1\):
 \[
@@ -181,8 +186,9 @@ slope \(u'+\varepsilon\eta'\). By the chain rule, \(\frac{d}{d\varepsilon}F(x,u+
  \delta J[u;\eta]
  =[F_v\eta]_a^b+\int_a^b\Bigl(F_s-\frac{d}{dx}F_v\Bigr)\eta\dd x.
 \]
-\textbf{Step 3: conclude.} For variations with \(\eta(a)=\eta(b)=0\) the bracket is zero, and the bump argument
-used for \(u''=0\) forces the bracket in the integral to vanish. This is the
+\textbf{Step 3: conclude.} For variations with \(\eta(a)=\eta(b)=0\) the boundary term \([F_v\eta]_a^b\) is zero.
+The bump argument used for \(u''=0\) then forces the factor \(F_s-\frac{d}{dx}F_v\) in the integral
+(assumed continuous) to vanish everywhere. This is the
 \emph{Euler--Lagrange equation}:
 \begin{equation}
  \frac{d}{dx}F_v=F_s.\label{eq:euler-lagrange}
@@ -191,12 +197,14 @@ used for \(u''=0\) forces the bracket in the integral to vanish. This is the
 
 \textbf{Check 2: Newton's law.} Let \(x\) be time and \(F=\tfrac12Mv^2-V(s)\) (kinetic minus potential energy).
 Then \(F_v=Mu'\) and \(F_s=-V'(u)\), so \eqref{eq:euler-lagrange} reads \((Mu')'=-V'(u)\), that is,
-\(Mu''=\)force. This is the principle of stationary (traditionally ``least'') action.
+\(Mu''=\)force (the force is \(-V'\): it pushes toward lower potential energy). This is the principle of
+stationary (traditionally ``least'') action.
 \end{frame}
 
 \begin{frame}{The endpoint term determines the boundary condition}
 \small
-After the Euler--Lagrange equation \eqref{eq:euler-lagrange} holds, only the bracket
+Even when an end value is free, the variations with $\eta(a)=\eta(b)=0$ are still allowed, so the
+Euler--Lagrange equation \eqref{eq:euler-lagrange} still holds. With it, only the bracket
 $[F_v\eta]_a^b$ of the previous slide remains in the first variation:
 \[
  \delta J=F_v(b)\eta(b)-F_v(a)\eta(a).
@@ -223,17 +231,21 @@ For $F=\tfrac12p(x)u'^2$ it reads $p(b)u'(b)=0$, that is, $u'(b)=0$ when $p(b)>0
  J[u]=\int_0^1\left(\frac12u'^2-u\right)\dd x,
  \qquad u(0)=0,\quad u(1)\ \text{free}.
 \]
-\textbf{Picture.} A taut string (tension \(1\)) under a load of \(1\) per unit length. Its right end is a ring
-that slides freely on a vertical rod. \(\tfrac12u'^2\) is the stretching energy; \(-u\) is the potential
-energy of the load.
+\textbf{Picture.} A taut string (tension \(1\)) under a load of \(1\) per unit length, pushing in the
+direction of positive \(u\). Its right end is a ring that slides freely on a vertical rod.
+\begin{itemize}
+  \item \(\tfrac12u'^2\) is the stretching energy: a piece of length \(dx\) with slope \(u'\) has length
+        \(\sqrt{1+u'^2}\,dx\approx(1+\tfrac12u'^2)\,dx\), and tension \(\times\) extra length is the work stored.
+  \item \(-u\) is the potential energy of the load: the load does work \(u\,dx\) on a piece that moves by \(u\).
+\end{itemize}
 
 \textbf{Step 1: equation and boundary condition.} Here \(F(x,s,v)=\tfrac12v^2-s\), so \(F_s=-1\) and \(F_v=v=u'\).
 \begin{itemize}
   \item Euler--Lagrange \eqref{eq:euler-lagrange}: \((u')'=-1\), that is, \(u''=-1\).
   \item Natural condition at the free end: \(F_v(1)=0\), that is, \(u'(1)=0\).
 \end{itemize}
-\textbf{Step 2: solve.} Integrate \(u''=-1\): \(u'=-x+C\); \(u'(1)=0\) gives \(C=1\). Integrate again:
-\(u=x-\tfrac12x^2+D\); \(u(0)=0\) gives \(D=0\). So
+\textbf{Step 2: solve.} Integrate \(u''=-1\): \(u'=-x+c_1\); \(u'(1)=0\) gives \(c_1=1\). Integrate again:
+\(u=x-\tfrac12x^2+c_2\); \(u(0)=0\) gives \(c_2=0\). So
 \[
  u(x)=x-\tfrac12x^2 .
 \]
@@ -355,7 +367,7 @@ This is why a soap film or a steady temperature settles in the harmonic shape.
 
 \begin{frame}{Analytic functions construct the minimizers}
 \small
-Return to Chapter 1. If $F(z)=u(x,y)+iv(x,y)$ is analytic, the Cauchy--Riemann
+Return to Chapter 1. If $f(z)=u(x,y)+iv(x,y)$ is analytic, the Cauchy--Riemann
 equations are
 \[
  u_x=v_y,\qquad u_y=-v_x.
@@ -366,14 +378,14 @@ Differentiate the first in $x$ and the second in $y$:
  \nabla^2 u=v_{yx}-v_{xy}=0.
 \]
 The mixed derivatives agree because an analytic function is infinitely differentiable (Chapter 1).
-Hence $\operatorname{Re}F$ is harmonic, so by the previous slide it minimizes Dirichlet energy for its own boundary data.
+Hence $\operatorname{Re}f$ is harmonic, so by the previous slide it minimizes Dirichlet energy for its own boundary data.
 
 \medskip
-For example, $F(z)=z^n$ gives
+For example, $f(z)=z^n$ gives
 \[
  u(r,\theta)=r^n\cos(n\theta),\qquad n=0,1,2,\ldots,
 \]
-using $z=re^{i\theta}$; likewise $F=-iz^n$ gives $r^n\sin(n\theta)$ for $n\ge1$.
+using $z=re^{i\theta}$; likewise $f=-iz^n$ gives $r^n\sin(n\theta)$ for $n\ge1$.
 Together these are precisely the regular disk harmonics from Chapter 6.
 The same solution now has both an \emph{analytic} and a \emph{variational} description.
 \end{frame}
@@ -386,7 +398,7 @@ On the unit circle, prescribe a finite trigonometric sum with real coefficients:
 \[
  g(\theta)=a_0+\sum_{n=1}^M\bigl(a_n\cos n\theta+b_n\sin n\theta\bigr).
 \]
-Choose $F(z)=a_0+\sum_{n=1}^M(a_n-ib_n)z^n$.
+Choose $f(z)=a_0+\sum_{n=1}^M(a_n-ib_n)z^n$.
 Indeed, $\operatorname{Re}[(a_n-ib_n)e^{in\theta}]
 =a_n\cos n\theta+b_n\sin n\theta$.
 Therefore
@@ -397,7 +409,7 @@ Therefore
 fits the boundary and is the unique energy minimizer.
 For a general \(g\) the sums run to \(n=\infty\). The Fourier coefficients come from orthogonality:
 \(a_n=\frac1\pi\int_0^{2\pi}g\cos n\theta\,d\theta\), \(b_n=\frac1\pi\int_0^{2\pi}g\sin n\theta\,d\theta\), and \(a_0\) is the mean of \(g\). Combining
-them with \(\cos n\theta-i\sin n\theta=e^{-in\theta}\) gives the Taylor coefficients of \(F\):
+them with \(\cos n\theta-i\sin n\theta=e^{-in\theta}\) gives the Taylor coefficients of \(f\):
 \[
  a_n-ib_n=\frac1\pi\int_0^{2\pi}g(\theta)e^{-in\theta}\dd\theta,
  \qquad n\ge1.
@@ -409,8 +421,8 @@ them with \(\cos n\theta-i\sin n\theta=e^{-in\theta}\) gives the Taylor coeffici
 Let $u(1,\theta)=2+3\cos\theta-\sin2\theta$, so $a_0=2$, $a_1=3$, $b_2=-1$, the other
 coefficients vanish, and $a_2-ib_2=i$. The recipe of the preceding slide gives
 \[
- F(z)=2+3z+iz^2,\qquad
- u_*=\operatorname{Re}F=2+3x-2xy,
+ f(z)=2+3z+iz^2,\qquad
+ u_*=\operatorname{Re}f=2+3x-2xy,
 \]
 since $iz^2=i(x^2-y^2)-2xy$. This is harmonic because $u_{*,xx}=u_{*,yy}=0$.
 On $x=\cos\theta$, $y=\sin\theta$ we have $2xy=\sin2\theta$, so it has the required boundary values.
@@ -442,10 +454,10 @@ The Euler--Lagrange equation \eqref{eq:euler-lagrange} for $F=\pi r u'^2$
 ($F_v=2\pi ru'$, $F_s=0$) is
 \[
  (2\pi r u')'=0\quad\Longrightarrow\quad
- ru'=C,\quad u=C\log r+D.
+ ru'=c_1,\quad u=c_1\log r+c_2.
 \]
-The two boundary values give $C\log a+D=0$ and $C\log b+D=1$, so
-$C=1/\log(b/a)$ and $D=-C\log a$:
+The two boundary values give $c_1\log a+c_2=0$ and $c_1\log b+c_2=1$, so
+$c_1=1/\log(b/a)$ and $c_2=-c_1\log a$:
 \begin{equation}
  u_*(r)=\frac{\log(r/a)}{\log(b/a)}.\label{eq:annulus}
 \end{equation}
@@ -474,8 +486,9 @@ The energy is nevertheless unambiguous. Insert $u_*'=1/(r\log(b/a))$ from
  =\frac{\pi}{\log^2(b/a)}\int_a^b\frac{\dd r}{r}
  =\frac{\pi}{\log(b/a)}.
 \end{align*}
-Physically, with $u$ the potential between two coaxial conductors at voltages $0$ and $1$,
-$\D=\tfrac12CV^2$ with $V=1$ gives $C=2\pi/\log(b/a)$: the capacitance per unit length of a
+Physically, let $u$ be the electric potential between two coaxial conductors held at voltages $0$
+and $V_0=1$. A capacitor with capacitance $C_{\rm cap}$ stores the energy $\tfrac12C_{\rm cap}V_0^2$.
+Setting this equal to $\D[u_*]$ gives $C_{\rm cap}=2\pi/\log(b/a)$: the capacitance per unit length of a
 coaxial cable (units with permittivity $1$).
 \end{frame}
 
@@ -504,11 +517,12 @@ $\R[cu]=\R[u]$. Equivalently, minimize $\Q$ among shapes with $\N=1$;
 rescaling $u$ by $1/\sqrt{\N[u]}$ enforces this normalization.
 
 \medskip
-$\R$ is the \emph{Rayleigh quotient}. Physically, for a string of tension $p$ and
-density $w$ vibrating as $u(x)\cos\omega t$, $\Q$ measures stiffness (potential energy)
-and $\N$ measures mass (inertia); like $k/m$ for a spring, $\R=\omega^2$ at a mode:
-$wU_{tt}=(pU_x)_x$ with $U=u\cos\omega t$ gives $-(pu')'=\omega^2wu$, the $V=0$ case of
-\eqref{eq:sl-variational} below.
+$\R$ is the \emph{Rayleigh quotient}. Physically, take the string of Chapter~4 (tension $p$, mass per
+length $w$) vibrating as $u(x)\cos\omega t$. Then $\Q$ measures stiffness (potential energy) and $\N$
+measures mass (inertia). A mass $m$ on a spring of stiffness $k$ has $\omega^2=k/m$; in the same way
+$\R=\omega^2$ at a mode. Indeed Chapter~4's string equation $wU_{tt}=(pU_x)_x$ with $U=u\cos\omega t$
+gives $-(pu')'=\omega^2wu$, the $V=0$ case of \eqref{eq:sl-variational} below. (With springs along the
+string, $V$ is their stiffness, called $\kappa$ in Chapter~4.)
 We derive its equation directly by the quotient rule.
 \end{frame}
 
@@ -838,19 +852,25 @@ A nonzero regular solution therefore requires
 \end{equation}
 with $\alpha_{m,j}$ the $j$th positive zero of $J_m$ (Chapter 3). The endpoint conditions, not the
 equation alone, make the spectrum discrete.
-For radius $L$, $r=L\rho$ gives $\partial_r=L^{-1}\partial_\rho$, so $\nabla^2$ gains $L^{-2}$
-and $\lambda_{m,j}=\alpha_{m,j}^2/L^2$, i.e.\ $\omega=c\,\alpha_{m,j}/L$: a bigger drum sounds lower.
+
+
+\medskip
+\textbf{A drum of radius $a$.} Measure lengths in units of $a$: the scaled radius $r/a$ runs from $0$
+to $1$, so the result above applies to it. Each derivative in the true radius is $1/a$ times a
+derivative in the scaled one, so $\nabla^2$ gains a factor $a^{-2}$ and
+$\lambda_{m,j}=\alpha_{m,j}^2/a^2$, that is, $\omega=c\,\alpha_{m,j}/a$ (as in Chapter~3): a bigger drum
+sounds lower.
 \end{frame}
 
 \begin{frame}{A first disk trial requires only elementary integrals}
 \small
 For the axisymmetric sector $m=0$, let $\Q_0,\N_0$ denote the numerator and denominator
-of \eqref{eq:radial-quotient} at $m=0$, so $\R_0=\Q_0/\N_0$. Choose $R_0(r)=1-r^2$:
-the simplest smooth bowl that vanishes at the rim, like the first lobe of $J_0$
-(the disk analogue of $x(1-x)$). Then
+of \eqref{eq:radial-quotient} at $m=0$, so $\R_0=\Q_0/\N_0$. Choose the trial function
+$R(r)=1-r^2$: the simplest smooth bowl that vanishes at the rim, like the first lobe of $J_0$
+(the disk analogue of $x(1-x)$). Its slope is $R'=-2r$, so
 \begin{align*}
- \Q_0[R_0]&=\int_0^1r(-2r)^2\dd r=4\int_0^1r^3\dd r=1,\\
- \N_0[R_0]&=\int_0^1r(1-r^2)^2\dd r
+ \Q_0[1-r^2]&=\int_0^1r(-2r)^2\dd r=4\int_0^1r^3\dd r=1,\\
+ \N_0[1-r^2]&=\int_0^1r(1-r^2)^2\dd r
      =\frac12\int_0^1(1-t)^2\dd t
      =\frac12B(1,3)=\frac12\cdot\frac{0!\,2!}{3!}=\frac16,
 \end{align*}
@@ -858,54 +878,56 @@ where $t=r^2$ and $r\dd r=\dd t/2$.
 The lowest $m=0$ eigenvalue is $\alpha_{0,1}^2$ by \eqref{eq:disk-spectrum}, so the
 bound \eqref{eq:rayleigh-bound}, applied to the $m=0$ modes $J_0(\alpha_{0,j}r)$, gives
 \[
- \alpha_{0,1}^2\le\R_0[R_0]=6,
- \qquad \alpha_{0,1}^2\simeq5.783186.
+ \alpha_{0,1}^2\le\R_0[1-r^2]=\frac{1}{1/6}=6,
+ \qquad\text{while the exact value is}\quad \alpha_{0,1}^2\simeq5.783186.
 \]
 \end{frame}
 
 \begin{frame}{Improve the shape with one adjustable coefficient}
 \small
-To get closer, let the bowl flatten or sharpen: $R_a(r)=(1-r^2)(1+ar^2)=1+(a-1)r^2-ar^4$,
-$a\in\mathbb R$, zero at the rim for every $a$, with $R_a'=2r[(a-1)-2ar^2]$.
-With $t=r^2$, $r\dd r=\dd t/2$, the expansions
-$[(a-1)-2at]^2=(a-1)^2-4a(a-1)t+4a^2t^2$ and $(1+at)^2=1+2at+a^2t^2$, and the
-beta values $B(1,3)=\frac13$, $B(2,3)=\frac{1!\,2!}{4!}=\frac1{12}$, $B(3,3)=\frac1{30}$,
+To get closer, let the bowl flatten or sharpen: $R_\beta(r)=(1-r^2)(1+\beta r^2)$ with one free
+number $\beta$; it is zero at the rim for every $\beta$, and $R_\beta'=2r[(\beta-1)-2\beta r^2]$.
+Use $t=r^2$, $r\dd r=\dd t/2$,
+$[(\beta-1)-2\beta t]^2=(\beta-1)^2-4\beta(\beta-1)t+4\beta^2t^2$,
+$(1+\beta t)^2=1+2\beta t+\beta^2t^2$, and the
+beta values $B(1,3)=\frac13$, $B(2,3)=\frac{1!\,2!}{4!}=\frac1{12}$, $B(3,3)=\frac1{30}$:
 \begin{align*}
- \Q_0[R_a]
- &=4\int_0^1r^3\bigl[(a-1)-2ar^2\bigr]^2\dd r
-   =2\int_0^1t\bigl[(a-1)-2at\bigr]^2\dd t\\
- &=2\Bigl[\frac{(a-1)^2}{2}-\frac{4a(a-1)}{3}+a^2\Bigr]
-   =1+\frac23a+\frac13a^2=\frac{a^2+2a+3}{3},\\
- \N_0[R_a]
- &=\frac12\int_0^1(1-t)^2(1+at)^2\dd t\\
- &=\frac12\bigl[B(1,3)+2aB(2,3)+a^2B(3,3)\bigr]
-   =\frac12\Bigl[\frac13+\frac{2a}{12}+\frac{a^2}{30}\Bigr]\\
- &=\frac16+\frac{a}{12}+\frac{a^2}{60}=\frac{a^2+5a+10}{60}.
+ \Q_0[R_\beta]
+ &=4\int_0^1r^3\bigl[(\beta-1)-2\beta r^2\bigr]^2\dd r
+   =2\int_0^1t\bigl[(\beta-1)-2\beta t\bigr]^2\dd t\\
+ &=2\Bigl[\frac{(\beta-1)^2}{2}-\frac{4\beta(\beta-1)}{3}+\beta^2\Bigr]
+   =1+\frac23\beta+\frac13\beta^2=\frac{\beta^2+2\beta+3}{3},\\
+ \N_0[R_\beta]
+ &=\frac12\int_0^1(1-t)^2(1+\beta t)^2\dd t\\
+ &=\frac12\bigl[B(1,3)+2\beta B(2,3)+\beta^2B(3,3)\bigr]
+   =\frac12\Bigl[\frac13+\frac{2\beta}{12}+\frac{\beta^2}{30}\Bigr]\\
+ &=\frac16+\frac{\beta}{12}+\frac{\beta^2}{60}=\frac{\beta^2+5\beta+10}{60}.
 \end{align*}
-At $a=0$ these return $\Q_0=1$, $\N_0=\frac16$ of the previous slide.
+At $\beta=0$ these return $\Q_0=1$, $\N_0=\frac16$ of the previous slide.
 \end{frame}
 
 \begin{frame}{The remaining minimization is ordinary calculus}
 \small
 The quotient is
 \[
- \R_0[R_a]=20\frac{a^2+2a+3}{a^2+5a+10},\qquad
- a^2+5a+10=(a+5/2)^2+15/4>0.
+ \R_0[R_\beta]=20\,\frac{\beta^2+2\beta+3}{D(\beta)},\qquad
+ D(\beta)=\beta^2+5\beta+10=(\beta+5/2)^2+15/4>0.
 \]
 By the quotient rule, with the two products expanded
-($2a^3+12a^2+30a+20$ minus $2a^3+9a^2+16a+15$),
+($2\beta^3+12\beta^2+30\beta+20$ minus $2\beta^3+9\beta^2+16\beta+15$),
 \[
- \frac{d\R_0}{da}
- =20\frac{(2a+2)(a^2+5a+10)-(a^2+2a+3)(2a+5)}{(a^2+5a+10)^2}
- =20\frac{3a^2+14a+5}{(a^2+5a+10)^2}.
+ \frac{d\R_0}{d\beta}
+ =20\,\frac{(2\beta+2)\,D-(\beta^2+2\beta+3)(2\beta+5)}{D^2}
+ =20\,\frac{3\beta^2+14\beta+5}{D^2}.
 \]
-The roots of $3a^2+14a+5$ are $a_\pm=(-7\pm\sqrt{34})/3$. There the numerator vanishes,
-i.e.\ $(a^2+2a+3)/(a^2+5a+10)=(2a+2)/(2a+5)$, so $\R_0=20(2a+2)/(2a+5)=20(-8\pm2\sqrt{34})/(1\pm2\sqrt{34})$; multiplying top and bottom
-by $1\mp2\sqrt{34}$ gives $\R_0=(64\mp8\sqrt{34})/3\simeq5.78$ and $36.9$.
-As $|a|\to\infty$ the quotient tends to $20$; since $5.78<20$ and there are no other
+The roots of $3\beta^2+14\beta+5$ are $\beta_\pm=(-7\pm\sqrt{34})/3$. There the numerator vanishes,
+i.e.\ $(\beta^2+2\beta+3)/D=(2\beta+2)/(2\beta+5)$, so
+$\R_0=20(2\beta+2)/(2\beta+5)$, which at $\beta_\pm$ is $20(-8\pm2\sqrt{34})/(1\pm2\sqrt{34})$. Multiplying
+top and bottom by $1\mp2\sqrt{34}$ gives $\R_0=(64\mp8\sqrt{34})/3\simeq5.78$ and $36.9$.
+As $|\beta|\to\infty$ the quotient tends to $20$; since $5.78<20$ and there are no other
 stationary points, the smaller value is the minimum in this trial family:
 \begin{equation}
- a_* =\frac{-7+\sqrt{34}}3,\qquad
+ \beta_* =\frac{-7+\sqrt{34}}3\simeq-0.390,\qquad
  \alpha_{0,1}^2\le\frac{64-8\sqrt{34}}3\simeq5.784128.
  \label{eq:ritz-disk}
 \end{equation}
@@ -926,11 +948,11 @@ This remains an upper bound, not an exact eigenvalue.
 \addplot[dashed,thick] table[x=r,y=one_term] {figs/ch7_radial.dat};
 \addlegendentry{$1-r^2$}
 \addplot[densely dotted,very thick] table[x=r,y=two_term] {figs/ch7_radial.dat};
-\addlegendentry{$(1-r^2)(1+a_*r^2)$}
+\addlegendentry{$(1-r^2)(1+\beta_*r^2)$}
 \end{axis}
 \end{tikzpicture}
 \end{center}
-The upper bound improves from $\R_0[R_0]=6$ to $5.784128$ in \eqref{eq:ritz-disk}, compared with the exact $\alpha_{0,1}^2\simeq5.783186$.
+The upper bound improves from $\R_0[1-r^2]=6$ to $5.784128$ in \eqref{eq:ritz-disk}, compared with the exact $\alpha_{0,1}^2\simeq5.783186$.
 The relative eigenvalue errors are about $3.75\%$ and $0.0163\%$ (curves scaled to $R(0)=1$).
 
 \medskip
@@ -944,11 +966,13 @@ since the mode is stationary.
 \section{Other special functions and the complete picture}
 % ======================================================================
 
-\begin{frame}{A linear potential returns us to Airy functions}
+\begin{frame}[allowframebreaks=1.00]{A linear potential returns us to Airy functions}
 \small
-Picture a quantum ball bouncing on a hard floor in uniform gravity: the floor forces
-$u(0)=0$, the potential energy grows linearly with height, and the ball cannot escape upward,
-so $u$ decays. In dimensionless units $x\ge0$, $V=x$:
+Picture a quantum ball bouncing on a hard floor in uniform gravity. In quantum mechanics the
+allowed energies of a particle are the stationary values of a Rayleigh quotient: $\int u'^2$ is the
+kinetic energy and $\int Vu^2$ the potential energy of the state $u(x)$. We use only this fact. Here
+$x\ge0$ is the height; the floor forces $u(0)=0$, the potential energy grows linearly with height, and
+the ball cannot escape upward, so $u\to0$ as $x\to\infty$. In dimensionless units, $V=x$:
 \[
  \R[u]=\frac{\int_0^\infty(u'^2+xu^2)\dd x}{\int_0^\infty u^2\dd x}.
 \]
@@ -956,8 +980,9 @@ The stationary equation, \eqref{eq:sl-variational} with $p=w=1$ and $V=x$, is
 \[
  -u''+xu=\lambda u\quad\Longleftrightarrow\quad u''-(x-\lambda)u=0.
 \]
-Put $t=x-\lambda$. Since $dt/dx=1$, this becomes
-$u_{tt}-tu=0$, the Airy equation from Chapter 3, so
+\par\framebreak\par
+Put $\xi=x-\lambda$. Since $d\xi/dx=1$, derivatives in $x$ and in $\xi$ are the same, and the equation
+becomes $\dfrac{d^2u}{d\xi^2}-\xi u=0$, the Airy equation from Chapter 3, so
 $u(x)=A\Ai(x-\lambda)+B\Bi(x-\lambda)$.
 $\Bi$ grows like $e^{+2x^{3/2}/3}$ at $+\infty$ (Chapter 3), so decay forces $B=0$.
 The floor then requires, for a nonzero solution,

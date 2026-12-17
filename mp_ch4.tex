@@ -56,9 +56,8 @@ products of functions.
           \frac{d}{dx}\left(p(x)\frac{du}{dx}\right)+q(x)u(x)
           =-\lambda w(x)u(x),
         \]
-        typically with $p>0$ and $w>0$ inside the interval. For a string, $p$ is the
-        tension, $w$ the mass per length, and $\lambda=\omega^2$ the squared angular
-        frequency of the mode.
+        typically with $p>0$ and $w>0$ inside the interval. The next slide derives this
+        equation for a vibrating string and says what $p$, $q$, $w$ and $\lambda$ mean there.
   \item Integration by parts gives the \emph{formal adjoint}; boundary conditions that
         kill the boundary term make the problem symmetric, like a symmetric matrix.
   \item Symmetry then yields real eigenvalues and orthogonal eigenfunctions.
@@ -67,6 +66,75 @@ products of functions.
         leading coefficient is nonzero).
   \item A point source then defines the Green function.
 \end{itemize}
+\end{frame}
+
+\begin{frame}[allowframebreaks=1.00]{Where the equation comes from: a vibrating string}
+\footnotesize
+\textbf{Why this slide.} The string is the picture behind every formula of this chapter. We build it
+from scratch; the only physics used is Newton's law, mass $\times$ acceleration $=$ force.
+
+\textbf{The setting.} A stretched string lies along the $x$-axis, $a\le x\le b$. Each point moves only
+sideways, by a small amount $U(x,t)$ at time $t$. Two quantities describe the string:
+\begin{itemize}
+  \item the \emph{tension} $p(x)>0$: the force with which each part of the string pulls on its
+        neighbour, directed along the string;
+  \item the \emph{mass per unit length} $w(x)>0$.
+\end{itemize}
+\textbf{Step 1: the sideways pull at a point.} At the point $x$, the part of the string on the right pulls
+the part on the left with the force $p$, directed along the string. The string there is tilted by a small
+angle whose tangent is the slope $U_x$. The sideways part of the pull is $p\times\sin(\text{angle})$, and for
+a small angle $\sin\approx\tan$, so
+\[
+  \text{sideways pull at }x\;=\;p(x)\,U_x(x,t)\qquad\text{(tension $\times$ slope)}.
+\]
+The part on the left pulls the part on the right with the opposite force, $-p\,U_x$.
+\par\framebreak\par
+\textbf{Step 2: Newton's law for a short piece.} Take the piece between $x$ and $x+dx$. Its mass is
+$w\,dx$ and its sideways acceleration is $U_{tt}$. Its right neighbour pulls it sideways with
+$(pU_x)(x+dx)$, its left neighbour with $-(pU_x)(x)$. So
+\[
+  w\,dx\;U_{tt}=(pU_x)(x+dx)-(pU_x)(x)=(pU_x)_x\,dx
+  \qquad\Longrightarrow\qquad
+  w\,U_{tt}=(pU_x)_x
+\]
+(the difference of a function at $x+dx$ and at $x$ is its derivative times $dx$).
+Suppose, in addition, that small springs pull each piece back toward its rest position with the force
+$-\kappa(x)\,U\,dx$, where $\kappa\ge0$ is the spring stiffness per unit length. The same balance gives
+\begin{equation}
+  w\,U_{tt}=(pU_x)_x-\kappa\,U .
+  \label{eq:string-pde}
+\end{equation}
+
+
+\textbf{Step 3: modes.} A \emph{mode} is a motion in which every point swings in step, with one angular
+frequency $\omega$: $U(x,t)=u(x)\cos\omega t$. Then $U_{tt}=-\omega^2u\cos\omega t$ and
+$(pU_x)_x=(pu')'\cos\omega t$. Insert into \eqref{eq:string-pde} and cancel $\cos\omega t$:
+\[
+  (pu')'-\kappa u=-\omega^2w\,u .
+\]
+This is the Sturm--Liouville equation $(pu')'+qu=-\lambda wu$ with
+\[
+  p=\text{tension},\qquad q=-\kappa,\qquad w=\text{mass per length},\qquad \lambda=\omega^2
+\]
+($q$ is minus the spring stiffness, and the eigenvalue is the squared frequency).
+\par\framebreak\par
+\textbf{Step 4: the ends.} What holds an end, say $x=b$, decides the boundary condition there:
+\begin{itemize}
+  \item \emph{fixed end}: the end cannot move, so $u(b)=0$;
+  \item \emph{free end} (the end slides on a smooth rail): nothing pulls it sideways except the string
+        itself, and a point without mass cannot feel a net force, so by Step~1 $p(b)u'(b)=0$;
+  \item \emph{end held by a spring} of stiffness $h>0$: the spring pulls the end with $-h\,u(b)$, the
+        string with $-p(b)u'(b)$, and the two must add to zero: $p(b)u'(b)+h\,u(b)=0$.
+\end{itemize}
+All three have the form $\alpha\,u+\beta\,pu'=0$ with real $\alpha,\beta$: one relation between the end's
+displacement $u$ and the sideways pull $pu'$. These are the boundary conditions used in this chapter.
+
+\textbf{The simplest case.} Constant $p$ and $w$, no springs, both ends fixed. In units with $p=w=1$ and
+length $1$ the problem is
+\[
+  u''=-\lambda u,\qquad u(0)=u(1)=0,\qquad \lambda=\omega^2 .
+\]
+Its modes are the sines $\sin n\pi x$; the next sections expand functions in them.
 \end{frame}
 
 % ======================================================================
@@ -148,8 +216,8 @@ weight \(w(x)>0\) inside \((a,b)\) (it may vanish at an endpoint),
   (u,v)_w=\int_a^b u(x)\overline{v(x)}\,w(x)\,dx.
   \label{eq:wip}
 \end{equation}
-For example, on a disk (the drum problem later in this chapter) a ring at radius $s$
-has area $2\pi s\,ds$, so the weight $w(s)=s$ counts each radius by its area.
+For example, on a disk (the drum problem later in this chapter) a ring at radius $r$
+has area $2\pi r\,dr$, so the weight $w(r)=r$ counts each radius by its area.
 
 \textbf{Length and angle.} The length (norm) is
 \begin{equation}
@@ -394,9 +462,9 @@ and integrate by parts; the boundary term vanishes because \(u(0)=u(1)=0\):
    =\left[u'\overline u\right]_0^1-\int_0^1|u'|^2\,dx
    =-\int_0^1|u'|^2\,dx<0.
 \end{align*}
-(Strict, since $u'\equiv0$ would make $u$ constant, hence $0$.)  Physically,
-$\int|u'|^2dx$ is the string's stretching energy: any deflection costs energy, so
-the squared frequencies $-\mu$ (the $\lambda$ of the Sturm--Liouville form) are positive.
+(Strict, since $u'\equiv0$ would make $u$ constant, hence $0$.)  In the string picture of the
+opening slides this is $u''=-\lambda u$ with $\lambda=-\mu=\omega^2$: the squared frequency of a
+mode comes out positive, as it must.
 
 \emph{Step 2: solve.} Write \(\mu=-k^2\) with \(k>0\). Then \(u''+k^2u=0\), so
 \(u(x)=A\cos(kx)+B\sin(kx)\). The left end gives \(u(0)=A=0\). The right end gives \(u(1)=B\sin k=0\). A
@@ -523,11 +591,18 @@ The endpoint expression
 \end{equation}
 is the Lagrange boundary form.
 
-\textbf{Physical reading.} For a string with tension $p$, $pu'$ is the transverse
-force at an end and $u$ the end's displacement. So $\mathcal B=u\,(p\overline{v'})-(pu')\,\overline v$
-compares the work of $v$'s end force through $u$'s end displacement with the reverse.
-Fixed ends ($u=0$), free ends ($pu'=0$) and spring-mounted ends ($pu'\propto u$)
-leak no energy and make the two equal, so $\mathcal B=0$, as we check next.
+\textbf{Reading the boundary form.} Write it as
+$\mathcal B=u\,(p\overline{v'})-(pu')\,\overline v$. At an endpoint it uses only two numbers of each
+function: its value ($u$, $v$) and $p$ times its slope ($pu'$, $pv'$). For the string of the opening
+slides these are the end's displacement and the sideways pull there. $\mathcal B$ multiplies the value
+of each function by the pull of the other and subtracts. So $\mathcal B=0$ at an endpoint whenever
+$u$ and $v$ obey the same real relation between value and pull there:
+\begin{itemize}
+  \item fixed end, $u=v=0$: both products are zero;
+  \item free end, $pu'=pv'=0$: both products are zero;
+  \item end held by a spring, $pu'=-hu$ and $pv'=-hv$: both products equal $-h\,u\overline v$.
+\end{itemize}
+Step~3 checks this in general.
 
 \begin{center}
   \includegraphics[width=0.56\linewidth]{figs/sturm_boundary_term.pdf}
@@ -592,9 +667,9 @@ like $D^2$ with Dirichlet ends.
 \end{equation}
 with real $p,q,w$ and boundary conditions that make the boundary form \eqref{eq:SLbdy} vanish.
 
-\textbf{Picture.} A string with tension $p(x)>0$ and mass density $w(x)>0$, held to its
-rest line by springs of stiffness $-q(x)$, vibrating in a mode $u(x)\cos\omega t$,
-obeys \eqref{eq:SLeq} with $\lambda=\omega^2$, which should come out real.
+\textbf{Picture.} This is the mode equation of the string from the opening slides: tension
+$p(x)>0$, mass per length $w(x)>0$, springs of stiffness $\kappa=-q(x)$, mode $u(x)\cos\omega t$,
+and $\lambda=\omega^2$. A squared frequency should come out real, and we now prove that it does.
 
 \textbf{Goal.} Prove that every eigenvalue $\lambda$ is real and that eigenfunctions belonging to
 different eigenvalues are orthogonal with weight $w$. This repeats the matrix argument of the
@@ -668,10 +743,10 @@ orthogonality with weight $w=1$:
 \begin{frame}[allowframebreaks=1.00]{Example: Bessel equation and circular-drum modes}
 \footnotesize
 
-\textbf{Goal.} Show that the radial drum modes $J_m(\alpha s)$ solve a Sturm--Liouville problem
-with weight $s$, and that modes with different $\alpha$ are orthogonal:
-$\int_0^1J_m(\alpha_is)J_m(\alpha_js)\,s\,ds=0$. The only extra work, compared with Legendre, is
-checking the boundary form at the drum's center $s=0$ and its rim $s=1$.
+\textbf{Goal.} Show that the radial drum modes $J_m(\alpha r)$ solve a Sturm--Liouville problem
+with weight $r$, and that modes with different $\alpha$ are orthogonal:
+$\int_0^1J_m(\alpha_ir)J_m(\alpha_jr)\,r\,dr=0$. The only extra work, compared with Legendre, is
+checking the boundary form at the drum's center $r=0$ and its rim $r=1$.
 
 For a fixed nonnegative integer angular order $m$, the Bessel function $J_m(x)$ (the regular series solution of Chapter~3) satisfies
 \begin{equation}
@@ -680,84 +755,84 @@ For a fixed nonnegative integer angular order $m$, the Bessel function $J_m(x)$ 
 \end{equation}
 For a radial mode on the unit disk, define
 \[
-  y(s)=J_m(\alpha s),
+  y(r)=J_m(\alpha r),
   \qquad \alpha>0,
-  \qquad 0\leq s\leq1.
+  \qquad 0\leq r\leq1.
 \]
-The chain rule gives $y'(s)=\alpha J_m'(\alpha s)$ and $y''(s)=\alpha^2J_m''(\alpha s)$.
-Evaluate \eqref{eq:bessel-original} at $x=\alpha s$ and group each power of
+The chain rule gives $y'(r)=\alpha J_m'(\alpha r)$ and $y''(r)=\alpha^2J_m''(\alpha r)$.
+Evaluate \eqref{eq:bessel-original} at $x=\alpha r$ and group each power of
 $\alpha$ with its derivative:
 \begin{align*}
- 0&=(\alpha s)^2J_m''(\alpha s)+(\alpha s)J_m'(\alpha s)+(\alpha^2s^2-m^2)J_m(\alpha s)\\
-  &=s^2\bigl[\alpha^2J_m''(\alpha s)\bigr]+s\bigl[\alpha J_m'(\alpha s)\bigr]
-    +(\alpha^2s^2-m^2)J_m(\alpha s).
+ 0&=(\alpha r)^2J_m''(\alpha r)+(\alpha r)J_m'(\alpha r)+(\alpha^2r^2-m^2)J_m(\alpha r)\\
+  &=r^2\bigl[\alpha^2J_m''(\alpha r)\bigr]+r\bigl[\alpha J_m'(\alpha r)\bigr]
+    +(\alpha^2r^2-m^2)J_m(\alpha r).
 \end{align*}
 Replacing the brackets by $y''$ and $y'$ gives
 \begin{equation}
- s^2y''+sy'+(\alpha^2s^2-m^2)y=0.\label{eq:bessel-s}
+ r^2y''+ry'+(\alpha^2r^2-m^2)y=0.\label{eq:bessel-s}
 \end{equation}
-For $s>0$, divide by $s$ and use $(sy')'=sy''+y'$:
+For $r>0$, divide by $r$ and use $(ry')'=ry''+y'$:
 \[
-  sy''+y'+\Bigl(\alpha^2s-\frac{m^2}{s}\Bigr)y=0
+  ry''+y'+\Bigl(\alpha^2r-\frac{m^2}{r}\Bigr)y=0
   \quad\Longleftrightarrow\quad
-  (sy')'-\frac{m^2}{s}y+\alpha^2sy=0,
+  (ry')'-\frac{m^2}{r}y+\alpha^2ry=0,
 \]
 that is,
 \begin{equation}
-  \frac{d}{ds}\left(s\frac{dy}{ds}\right)-\frac{m^2}{s}y
-  =-\alpha^2sy.
+  \frac{d}{dr}\left(r\frac{dy}{dr}\right)-\frac{m^2}{r}y
+  =-\alpha^2ry.
   \label{eq:bessel-SL}
 \end{equation}
 Thus
 \[
-  p(s)=s,
-  \qquad q(s)=-\frac{m^2}{s},
-  \qquad w(s)=s,
+  p(r)=r,
+  \qquad q(r)=-\frac{m^2}{r},
+  \qquad w(r)=r,
   \qquad \lambda=\alpha^2.
 \]
-The weight $s$ is the ring-area factor: the polar area element is $s\,ds\,d\theta$,
-so orthogonality over the drum's area carries a factor $s$.
-Since $p(s)=s$ vanishes at $s=0$ (and $q=-m^2/s$ blows up there for $m\ge1$), $s=0$ is a
+The weight $r$ is the ring-area factor: the polar area element is $r\,dr\,d\theta$,
+so orthogonality over the drum's area carries a factor $r$.
+Since $p(r)=r$ vanishes at $r=0$ (and $q=-m^2/r$ blows up there for $m\ge1$), $r=0$ is a
 singular endpoint: we work on $[\varepsilon,1]$ and let $\varepsilon\to0^+$ at the end.
 
-For fixed $m$, the modes $y_i(s)=J_m(\alpha_i s)$ and $y_j(s)=J_m(\alpha_j s)$ have
+For fixed $m$, the modes $y_i(r)=J_m(\alpha_i r)$ and $y_j(r)=J_m(\alpha_j r)$ have
 eigenvalues $\alpha_i^2$ and $\alpha_j^2$. Equation
-\eqref{eq:SL-lagrange-integrated} on $[\varepsilon,1]$ with $p=w=s$ (everything real,
+\eqref{eq:SL-lagrange-integrated} on $[\varepsilon,1]$ with $p=w=r$ (everything real,
 so the conjugate bars drop) gives
 \begin{equation}
- (\alpha_i^2-\alpha_j^2)\int_\varepsilon^1 sy_i y_j\,ds
- =[s(y_iy_j'-y_i'y_j)]_\varepsilon^1.
+ (\alpha_i^2-\alpha_j^2)\int_\varepsilon^1 y_i y_j\,r\,dr
+ =[r(y_iy_j'-y_i'y_j)]_\varepsilon^1.
  \label{eq:bessel-orth-epsilon}
 \end{equation}
 We must now check both endpoints; this is the part specific to the drum.
 
-At $s=1$, impose one common boundary condition on the whole family:
+At $r=1$, impose one common boundary condition on the whole family:
 \begin{itemize}
   \item Dirichlet: $y_i(1)=J_m(\alpha_i)=0$ for every $i$, so the $\alpha_i$ are the zeros
         $\alpha_{m,i}$ of $J_m$ (Chapter~3); or
   \item Neumann: $y_i'(1)=\alpha_iJ_m'(\alpha_i)=0$ for every $i$ (for $m=0$ this
         also admits $\alpha=0$: the constant mode $y=1$ with $\lambda=0$).
 \end{itemize}
-Either choice makes the boundary expression at $s=1$ zero.
+Either choice makes the boundary expression at $r=1$ zero.
 
-At $s=0$, the first terms of the regular power series for $J_m$ (Chapter~3) give
+At $r=0$, the first terms of the regular power series for $J_m$ (Chapter~3) give
 \begin{align*}
   J_m(z)&=\frac1{m!}\left(\frac z2\right)^m+O(z^{m+2})
           &&(m\geq1),\\
   J_0(z)&=1-\frac{z^2}{4}+O(z^4).
 \end{align*}
-Hence, for $m\geq1$, $y_i=O(s^m)$ and $y_i'=O(s^{m-1})$, so
+Hence, for $m\geq1$, $y_i=O(r^m)$ and $y_i'=O(r^{m-1})$, so
 \[
-  s(y_iy_j'-y_i'y_j)=O(s\cdot s^m\cdot s^{m-1})=O(s^{2m})\longrightarrow0.
+  r(y_iy_j'-y_i'y_j)=O(r\cdot r^m\cdot r^{m-1})=O(r^{2m})\longrightarrow0.
 \]
-For $m=0$, $y_i=1+O(s^2)$ and $y_i'=O(s)$ give $O(s^2)\to0$.  (The second solutions
-$Y_m$ of Chapter~3 blow up at $s=0$; they are excluded because the drum's displacement
+For $m=0$, $y_i=1+O(r^2)$ and $y_i'=O(r)$ give $O(r^2)\to0$.  (The second solutions
+$Y_m$ of Chapter~3 blow up at $r=0$; they are excluded because the drum's displacement
 must stay finite at the center.)
 
 So the right side of \eqref{eq:bessel-orth-epsilon} tends to $0$ as $\varepsilon\to0^+$.
 For distinct positive $\alpha_i,\alpha_j$ we have $\alpha_i^2\neq\alpha_j^2$, hence
 \begin{equation}
-  \int_0^1J_m(\alpha_i s)J_m(\alpha_j s)s\,ds=0
+  \int_0^1J_m(\alpha_i r)J_m(\alpha_j r)\,r\,dr=0
   \qquad(i\neq j).
   \label{eq:bessel-orth}
 \end{equation}
@@ -778,8 +853,8 @@ For distinct positive $\alpha_i,\alpha_j$ we have $\alpha_i^2\neq\alpha_j^2$, he
     \includegraphics[width=\linewidth]{figs/bessel_disk_modes.pdf}
 
     \vspace{0.35em}
-    Drum modes use the radial weight $w(s)=s$; a common boundary condition at
-    $s=1$ selects the admissible $\alpha_i$.
+    Drum modes use the radial weight $w(r)=r$; a common boundary condition at
+    $r=1$ selects the admissible $\alpha_i$.
   \end{column}
 \end{columns}
 \end{frame}
@@ -883,12 +958,16 @@ by $-\lambda$ and $w$ by $-w$.
 
 \begin{frame}[allowframebreaks=1.00]{A unit point source creates a jump}
 \footnotesize
-\textbf{Goal.} Solve the \emph{forced} problem \(Lu=f\) (for example a string under a distributed load
-\(f\)) for every \(f\) at once.
+\textbf{Goal.} Solve the \emph{forced} problem \(Lu=f\) for every \(f\) at once.
+
+\textbf{String picture.} Hang a steady load on the string of the opening slides: a sideways force
+\(f(x)\) per unit length. Nothing moves, so the forces on each short piece add to zero:
+\((pu')'-\kappa u+f=0\). With \(q=-\kappa\) this is \(-(pu')'-qu=f\), the equation \(Lu=f\) below. So
+\(u\) is the shape in which the loaded string hangs.
 
 \textbf{Plan.} First find the response to a load concentrated at a single point \(x'\). A general load
 is a sum of such point loads, so the general response is the sum (integral) of point responses.
-
+\par\framebreak\par
 \textbf{Setting.} On a finite interval \([a,b]\) take
 \[
  L[u]=-(pu')'-qu=-\ell[u]
@@ -916,11 +995,13 @@ fixed ends:
 \[
  G=c_1x\ (x<x'),\qquad G=c_2(1-x)\ (x>x').
 \]
-\emph{At \(x'\)}, two physical conditions:
+\emph{At \(x'\)}, two conditions fix \(c_1\) and \(c_2\):
 \begin{itemize}
- \item the string does not break (continuity): \(c_1x'=c_2(1-x')\);
- \item force balance: the unit load equals the tension (\(=1\)) times the drop in slope. The slope
-       changes from \(c_1\) to \(-c_2\): \(\;-c_2-c_1=-1\), so \(c_1+c_2=1\).
+ \item \(G\) is continuous (the string does not break): \(c_1x'=c_2(1-x')\);
+ \item the slope drops by \(1\). Integrate \(-G''=\delta(x-x')\) from just left of \(x'\) to just right:
+       \(-\bigl[G'(x'^+)-G'(x'^-)\bigr]=1\). (String picture: pull \(=\) tension \(\times\) slope and the
+       tension is \(1\), so the change of pull carries the unit load.) The slope goes from \(c_1\) to
+       \(-c_2\): \(-c_2-c_1=-1\), so \(c_1+c_2=1\).
 \end{itemize}
 \end{column}
 \begin{column}{0.43\textwidth}
@@ -959,7 +1040,7 @@ a tent with its peak at the load.
 \(W[y_L,y_R]=y_Ly_R'-y_L'y_R\) is not zero. A string with both ends free fails this: \(u=\)const solves
 \(Lu=0\), and nothing holds the string against a point load.)
 
-\emph{Step 2: the slope jumps (force balance).} Integrate \(-(pG')'-qG=\delta(x-x')\) over a tiny interval
+\emph{Step 2: the slope jumps.} Integrate \(-(pG')'-qG=\delta(x-x')\) over a tiny interval
 \([x'-\varepsilon,x'+\varepsilon]\). The \(\delta\) integrates to \(1\):
 \[
  -\bigl[pG'\bigr]_{x'-\varepsilon}^{x'+\varepsilon}
@@ -971,7 +1052,8 @@ bracket becomes \(p(x')\bigl[G'(x'^+)-G'(x'^-)\bigr]\). So
  G'(x'^+,x')-G'(x'^-,x')=-\frac1{p(x')} .
  \label{eq:green-jump}
 \end{equation}
-The slope drops by (load)/(tension), as for the string.
+For the string \(p\) is the tension and \(pG'\) the sideways pull: across the point load the pull
+drops by exactly the unit load, so the slope drops by \(1/p\).
 
 
 \emph{Step 3: \(G\) is continuous (the string does not break).} \(G'\) only jumps by a finite amount, so it
@@ -1111,7 +1193,7 @@ $N$ and width about $1/N$ at $x'$, with area near $1$: they approach a delta.
  \item Multiplying a general second-order equation by an integrating factor
  puts its derivative terms into $(pu')'$, with
  $p=\exp\int(p_1/p_0)\,dx$. The Legendre, Bessel, and Hermite weights are
- $1$, $s$, and $e^{-x^2}$.
+ $1$, $r$, and $e^{-x^2}$.
  \item For $L=-(pu')'-qu$, the Green function, the response to a unit point load,
  solves $LG=\delta(x-x')$: it is continuous at $x'$, its derivative jumps by
  $-1/p(x')$ (a tent $x_<(1-x_>)$ for the fixed string), and it can be written
