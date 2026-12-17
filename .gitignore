@@ -1,5 +1,6 @@
-# Build artifacts
-build/
+# Build artifacts: keep the compiled PDFs, ignore the rest of build/
+build/*
+!build/*.pdf
 .lyceum-trash/
 
 # macOS
